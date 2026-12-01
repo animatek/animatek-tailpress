@@ -8,7 +8,7 @@
  * Las capturas de la pantalla salen del simulador de fm1-base con los presets de fábrica (240 px, a 480 sin suavizar).
  */
 
-const ATEK303_FM1_VERSION = '1.1';
+const ATEK303_FM1_VERSION = '1.6.1';
 
 /** El repo público de los firmwares (GPL-3.0). */
 function animatek_fm1_repo_url( string $path = '' ): string {
@@ -21,6 +21,8 @@ function animatek_atek303_fm1_links(): array {
         'release' => 'https://github.com/animatek/FM1-Animatek/releases/tag/atek303-v' . ATEK303_FM1_VERSION,
         'fwsc'    => 'https://github.com/animatek/FM1-Animatek/releases/download/atek303-v' . ATEK303_FM1_VERSION . '/atek303-' . ATEK303_FM1_VERSION . '.fwsc',
         'play'    => 'https://animatek.github.io/FM1-Animatek/atek303/play/',
+        'editor'  => 'https://animatek.github.io/FM1-Animatek/atek303/editor/',
+        'install' => 'https://animatek.github.io/FM1-Animatek/atek303/install/',
         'cheat'   => 'https://animatek.github.io/FM1-Animatek/atek303/cheatsheet/',
         'hub'     => 'https://thefirmwarehub.com/',
         'code'    => animatek_fm1_repo_url( 'atek303' ),
@@ -63,6 +65,7 @@ function animatek_fm1_icon_links( array $items ): void {
         'doc'      => '<path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
         'notes'    => '<path d="M4 5h16v11H9l-5 4zM8 9h8M8 12h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
         'code'     => '<path d="M9 7l-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+        'sliders'  => '<path d="M5 4v16M12 4v16M19 4v16M3 15h4M10 8h4M17 13h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
     ];
     ?>
     <div class="flex flex-wrap gap-3">
@@ -82,13 +85,13 @@ function animatek_fm1_icon_links( array $items ): void {
 function animatek_fm1_render_web_shot( string $lang = 'es' ): void {
     ?>
     <figure class="space-y-2">
-        <a href="<?php echo esc_url( animatek_atek303_fm1_links()['play'] ); ?>" target="_blank" rel="noopener noreferrer" class="block transition hover:-translate-y-0.5">
+        <a href="<?php echo esc_url( animatek_atek303_fm1_links()['editor'] ); ?>" target="_blank" rel="noopener noreferrer" class="block transition hover:-translate-y-0.5">
             <picture>
                 <source srcset="<?php echo esc_url( get_theme_file_uri( 'images/atek303-fm1-web.webp' ) ); ?>" type="image/webp">
-                <img src="<?php echo esc_url( get_theme_file_uri( 'images/atek303-fm1-web.png' ) ); ?>" alt="<?php echo esc_attr( animatek_fm1_t( $lang, 'El FM-1 en el navegador con el ATEK303 sonando: el preset COSMIC TRAX en la pantalla, knobs, botones y teclas', 'The FM-1 in the browser playing ATEK303: the COSMIC TRAX preset on screen, knobs, buttons and keys' ) ); ?>" width="1280" height="816" class="w-full">
+                <img src="<?php echo esc_url( get_theme_file_uri( 'images/atek303-fm1-web.png' ) ); ?>" alt="<?php echo esc_attr( animatek_fm1_t( $lang, 'El editor web del ATEK303 sonando en el navegador: los 32 knobs en un panel, el viaje en bici en el visor y los botones del patrón', 'The ATEK303 web editor playing in the browser: the 32 knobs on one panel, the bike ride in the display and the pattern buttons' ) ); ?>" width="1208" height="752" class="w-full rounded-lg">
             </picture>
         </a>
-        <figcaption class="text-xs <?php echo esc_attr( animatek_fm1_styles()['muted'] ); ?>"><?php echo esc_html( animatek_fm1_t( $lang, 'El ATEK303 en la versión para el navegador: el mismo firmware, con sonido. Pulsa la imagen para tocarlo.', 'ATEK303 in the browser version: the same firmware, with sound. Click the picture to play it.' ) ); ?></figcaption>
+        <figcaption class="text-xs <?php echo esc_attr( animatek_fm1_styles()['muted'] ); ?>"><?php echo esc_html( animatek_fm1_t( $lang, 'El editor web del ATEK303: el sonido, los pasos y los presets del FM-1 en la pantalla grande, y sin FM-1 suena en el navegador. Pulsa la imagen para abrirlo.', 'The ATEK303 web editor: the FM-1\'s sound, steps and presets on the big screen, and with no FM-1 it plays in the browser. Click the picture to open it.' ) ); ?></figcaption>
     </figure>
     <?php
 }
@@ -208,28 +211,29 @@ function animatek_atek303_fm1_copy( string $lang ): array {
         return [
             'kicker'   => 'Firmware for the M-VAVE FM-1 · Version ' . $v . ' · GPLv3',
             'subtitle' => 'The VCV Rack 303, inside the FM-1.',
-            'lead'     => 'The ATEK303 voice and its acid pattern generator, in a pocket synth. Press PLAY and a line plays; turn the knobs and it moves. No computer and no cables, if you like.',
-            'links'    => [ 'Play in browser', 'Download ' . $v, 'Firmware Hub', 'Cheat sheet', 'What\'s new', 'Code' ],
+            'lead'     => 'The ATEK303 voice and its acid pattern generator, in a pocket synth. Press PLAY and a line plays; turn the knobs and it moves. And now a web editor puts the whole sound, the steps and the presets on the big screen, and plays in the browser even without an FM-1.',
+            'links'    => [ 'Play in browser', 'Web editor', 'Download ' . $v, 'Firmware Hub', 'Cheat sheet', 'What\'s new', 'Code' ],
             'more'     => [ 'Read the manual', 'ATEK303 in VCV Rack' ],
+            'shot'     => [ 'The ATEK303 web editor: the 32 knobs on one panel, the bike ride in the display and the pattern buttons', 'The web editor playing in the browser, no FM-1 needed. Click the picture to open it.' ],
             'features' => [
-                'The ATEK303 voice'          => 'The same engine as the VCV Rack module: Open303 with the ATEK oscillator and diode filter, modelled on the 303 schematic. Against the original the difference stays at -51 dB: it is the same sound. With its fine tuning, as in VCV.',
+                'The ATEK303 voice'          => 'The same engine as the VCV Rack module: Open303 with the ATEK oscillator and diode filter, modelled on the 303 schematic, 14 oscillators on WAVE and the module\'s fine tuning. Against the original the difference stays at -51 dB: it is the same sound.',
                 'The acid pattern generator' => 'SEQ makes a new line of up to 64 steps; the mutations change the rhythm, the octaves or the slides and accents. It is the ATEK303 SEQ algorithm: the same seed gives the same pattern in VCV and on the FM-1.',
+                'Web editor'                 => 'Every knob on one panel, both ways: turn it on screen or on the FM-1. A 303 pattern sheet to paint the 64 steps with the mouse, the presets as files and the bike ride in the display. With no FM-1 it plays in the browser; plug one in and it becomes its editor.',
                 'Stereo effects'             => 'Distortion (overdrive, RAT or fuzz), chorus or flanger, a tempo-synced ping-pong delay and a plate reverb. At the output, a limiter that makes it louder without clipping.',
-                'Step editor and presets'    => 'A piano roll in pages of 16 steps to touch up the pattern note by note, 12 factory presets and 32 slots with a save screen that asks before overwriting.',
-                'MIDI in and out'            => 'Notes, CC and clock in; the sequencer\'s notes and the clock go out over USB, to record the line in your DAW or play another synth with it.',
-                'Try it in the browser'      => 'The same firmware built for the web: the FM-1 on screen, with sound, nothing to install.',
+                'Step editor and presets'    => 'A piano roll in pages of 16 steps to touch up the pattern note by note, 15 factory presets and 32 slots with a save screen that asks before overwriting.',
+                'MIDI in and out'            => 'Notes, CC 74 to 80 and clock in; the sequencer\'s notes, the clock and, if you like, the four knobs (CC 74 to 77) go out over USB, to record the line in your DAW or play another synth with it.',
             ],
             'gallery_title' => 'The screens',
             'gallery'  => [
-                'seq'          => 'Playing: the preset\'s name, the four filter knobs and the strip of steps, the one sounding framed. Battery top right.',
-                'delay'        => 'DELAY page: the ping-pong follows the tempo. At the bottom, the page navigator.',
-                'editor'       => 'The step editor: the note in the piano roll; octave, gate, accent and slide underneath.',
-                'presets'      => 'The preset list: each one loads as you reach it; while playing, the change waits for the end of the pattern (NEXT).',
-                'save'         => 'SAVE: slot and name. Over a slot in use it says OVERWRITE…',
-                'overwrite'    => '…and asks before replacing it: NO / YES.',
-                'options'      => 'OPTIONS (OCT− + HOME): colour, MIDI channels, the sequencer\'s notes and clock out.',
-                'options-fine' => 'The fine tuning of the VCV module, in the same menu.',
-                'amber'        => 'The AMBER theme, one of the five colours of fm1-base besides the Animatek blue.',
+                'seq'       => 'Playing: the four knobs of the page as dials and, above them, a ride through 12 landscapes at the tempo. The road\'s dashes are the pattern: grey a note, yellow an accent, cyan a slide.',
+                'patt'      => 'PATT page: DENSITY, RANGE, ACCENTS and SLIDES regrow the pattern from its seed. LOCK on the road: SEQ mutates instead of making a new one.',
+                'delay'     => 'DELAY page: the ping-pong follows the tempo. At the bottom, the pages separated by dots.',
+                'editor'    => 'The step editor: the note in the piano roll; octave, gate, accent and slide underneath.',
+                'save'      => 'SAVE: slot and a new acid name.',
+                'overwrite' => 'Over a slot in use it asks before replacing it: NO / YES.',
+                'options'   => 'OPTIONS: colour (the six of the Animatek modules for VCV), MIDI channels, notes, clock and knobs out, CLK OFFSET.',
+                'cutmin'    => 'The fine tuning of the VCV module and CUTOFF MIN: the cutoff down to 60 or 30 Hz.',
+                'intro'     => 'The intro when it starts: the landscapes rush past until the mountains.',
             ],
             'manual_kicker' => 'Manual',
             'manual_title'  => 'How to use it',
@@ -237,22 +241,23 @@ function animatek_atek303_fm1_copy( string $lang ): array {
             'buttons'  => [
                 [ 'PLAY', 'Starts and stops the sequencer. If MIDI clock comes in, it follows it.' ],
                 [ 'SEQ', 'A new pattern (new seed). While playing, it comes in on the next bar. With LOCK on, it mutates the three layers instead.' ],
+                [ 'OCT− + SEQ', 'LOCK: SEQ mutates instead of making a new seed (SEQ lit).' ],
                 [ 'ENV / LFO / ARP', 'Mutate the rhythm, the notes (octaves) and the slides and accents of the page on view. In the editor, ENV toggles the accent and LFO the slide.' ],
                 [ 'REC', 'Undoes the last mutation or edit.' ],
-                [ 'GLO', 'LOCK: SEQ mutates instead of making a new seed.' ],
-                [ 'EDIT', 'Opens and closes the step editor.' ],
-                [ 'FX', 'Jumps to the effect pages; pressed again, to the next one.' ],
+                [ 'EDIT', 'Step editor → SEQ → PATT, in turn.' ],
+                [ 'ALGO', 'WAVE, from any page.' ],
                 [ 'HOME', 'Steps through VCF, VOICE, PATT and SEQ; from the editor, the list or an effect, back to VCF.' ],
-                [ 'OCT− + HOME', 'OPTIONS: screen colour, MIDI channels, notes and clock out, and the voice\'s fine tuning.' ],
+                [ 'GLO', 'OPTIONS (also OCT− + HOME): colour, MIDI, knob CCs, fine tuning and CUTOFF MIN.' ],
+                [ 'FX', 'Jumps to the effect pages; pressed again, to the next one.' ],
                 [ 'SAVE', 'Opens the save screen: slot and name; over a slot in use it asks OVERWRITE? NO / YES.' ],
                 [ 'OCT− / OCT+', 'The octave (OCT− on release, since it also works in combinations).' ],
                 [ 'Keys', 'With the sequencer stopped they play the voice: legato slides and a hard press is an accent. With the sequencer running they transpose the pattern: the key becomes the root.' ],
             ],
             'pages_title' => 'The pages',
-            'pages_text'  => 'SELECT walks the eight pages; each puts four parameters on K1 to K4. The navigator at the bottom of the screen marks the page you are on.',
+            'pages_text'  => 'SELECT walks the eight pages; each puts four parameters on K1 to K4. The menu at the bottom of the screen marks the page you are on.',
             'pages'    => [
                 [ 'VCF', 'CUTOFF, RESO, ENV MOD, DECAY' ],
-                [ 'VOICE', 'ACCENT, TUNE, WAVE (saw or square), GATE (length of the sequencer\'s notes)' ],
+                [ 'VOICE', 'ACCENT, TUNE, WAVE (14 oscillators: saw, square and layered ones), GATE (length of the sequencer\'s notes)' ],
                 [ 'PATT', 'DENSITY, RANGE, ACCENTS, SLIDES: the pattern regrows from its seed as you turn them' ],
                 [ 'SEQ', 'STEPS (1 to 64), SCALE, TEMPO, ROOT' ],
                 [ 'DELAY', 'TIME (1/16 to dotted 1/4), FEEDBACK, TONE, MIX' ],
@@ -264,45 +269,51 @@ function animatek_atek303_fm1_copy( string $lang ): array {
                 'First steps' => [
                     'Press PLAY: preset 01, COSMIC TRAX, plays.',
                     'Press SEQ for another pattern, or ENV, LFO and ARP to mutate the one playing. REC undoes.',
-                    'Turn K1 to K4 to change the sound. SELECT changes page and the navigator at the bottom tells you where you are.',
+                    'Turn K1 to K4 to change the sound. SELECT changes page and the menu at the bottom tells you where you are.',
                     'Press a key while it plays to transpose the line.',
                     'Press SAVE twice: it is kept as a preset with an acid name.',
                 ],
                 'The sequencer' => [
                     'Patterns come from the ATEK303 SEQ generator: scale degrees with their octave, ties, slides and accents. SCALE and ROOT change the output without losing the pattern.',
-                    'Up to 64 steps in four pages of 16: the strip shows the page playing, with four marks above it.',
+                    'Up to 64 steps in four pages of 16. On screen, the road of the ride draws the pattern: a dash a step, the one playing under the bike.',
                     'DENSITY, RANGE, ACCENTS and SLIDES regrow the pattern from the same seed in real time: raising the density adds notes without changing the ones there.',
-                    'With external MIDI clock it follows START, STOP and CONTINUE at six ticks a step, step-exact with the DAW. On screen the tempo says EXT.',
+                    'With external MIDI clock it follows START, STOP and CONTINUE at six ticks a step, step-exact with the DAW. CLK OFFSET (OPTIONS) moves it a few milliseconds to sit with another machine.',
                 ],
                 'The step editor' => [
-                    'EDIT opens it. SELECT walks the 16 steps of the page and K4 changes page.',
-                    'K1 changes the gate (rest, note or tie), K2 the octave and K3 the note a semitone at a time. A key sets the step\'s note and moves on.',
+                    'EDIT opens it. SELECT walks the steps and the page follows.',
+                    'K1 changes the note a semitone at a time, K2 the octave, K3 the accent and slide and K4 the gate (rest, note or tie). A key sets the step\'s note and moves on.',
                     'ENV toggles the accent and LFO the slide. A slide into the same note plays legato, as on a 303.',
                     'Hold OCT− and turn K4 to change the pattern length (1 to 64 steps).',
                 ],
+                'The web editor' => [
+                    'Open the editor in Chrome or Edge, connect the FM-1 over USB and press Connect FM-1: the 32 knobs show on one panel and move both ways, and the LEDs follow the FM-1\'s page.',
+                    'STEP EDIT is a 303 pattern sheet with the 64 steps: click or drag to paint notes, octaves, ties, accents and slides.',
+                    'PRESETS: load, save, rename (double-click) and erase, and keep them as files (.atek, one; .atekbank, all 32). Right-click a preset for everything.',
+                    'No FM-1? Play it here: the same ATEK303 sounds in the browser (on a phone too) and the computer keys play notes. Plug in an FM-1 and the editor moves to it.',
+                ],
                 'Presets' => [
-                    '12 factory presets and 32 slots in the FM-1\'s memory, with an internal backup copy: a power cut halfway through saving does not lose them.',
+                    '15 factory presets and 32 slots in the FM-1\'s memory, with an internal backup copy: a power cut halfway through saving does not lose them.',
                     'Each preset keeps the pattern (with its seed and mutations), the voice, the effects, the tempo, the scale, the root and the octave.',
                     'Turn PRESETS to open the list: the cursor loads each preset as it passes. While playing, the change waits for the end of the pattern, as on a 303 (NEXT). ENV twice deletes the selected one and HOME closes the list.',
-                    'The presets can be copied to the computer and back over USB with fm1-base\'s backup tool.',
+                    'The presets can be copied to the computer and back from the browser (Backup page) or from the web editor.',
                 ],
-                'OPTIONS (OCT− + HOME)' => [
-                    'COLOR: the Animatek blue or the fm1-base themes (green, amber, cyan, red and mono).',
-                    'MIDI: input channel (all or one), output channel, the sequencer\'s notes over USB and the clock out.',
-                    'FINE TUNING: the same menu as the VCV ATEK303: pulse width, oscillator droops, filter drive, slide time, auto-legato, saturations, analogue drift and unit.',
+                'OPTIONS (GLO, or OCT− + HOME)' => [
+                    'COLOR: the six colours of the Animatek modules for VCV Rack.',
+                    'MIDI: input and output channels, the sequencer\'s notes and the clock out, the knobs out as CC 74 to 77 (KNOB CC OUT) and CLK OFFSET.',
+                    'FINE TUNING: the same menu as the VCV ATEK303 (pulse width, oscillator droops, filter drive, slide time, auto-legato, saturations, analogue drift and unit) and CUTOFF MIN: the cutoff\'s bottom at 314 Hz (the 303\'s), 60 or 30 Hz.',
                     'The options belong to the unit, not to the presets, and are saved when you close the menu.',
                 ],
                 'MIDI' => [
                     'In over USB and the TRS minijack: with the sequencer stopped, notes play the voice (velocity 100 or more: accent; overlapping notes: slide); running, they transpose the pattern.',
-                    'CC 74 cutoff, 71 resonance, 75 env mod, 76 decay, 77 accent, 78 tune and 79 wave.',
-                    'Out over USB: the keys and the sequencer\'s notes (accent at velocity 127) and, if switched on, the clock.',
+                    'CC 74 cutoff, 75 resonance, 76 env mod, 77 decay, 78 accent, 79 tune and 80 wave.',
+                    'Out over USB only (the minijack is an input): the keys and the sequencer\'s notes (accent at velocity 127) and, if switched on, the clock and the knobs.',
                 ],
             ],
             'install_title' => 'Install',
             'install'  => [
-                'Download the .fwsc file of release ' . $v . ' on GitHub and install it with the community web installer (Chrome or Edge) or with fm1-base\'s fm1_install.py script. It has also been sent to The Firmware Hub, to install it from there in one click.',
+                'Install it from The Firmware Hub, or from the browser with our installer (Chrome or Edge, over USB), or download the .fwsc file of release ' . $v . ' on GitHub.',
                 'Tested on a real FM-1: it installs from the stock V15 firmware and from another firmware, and you can leave it again. It carries the community update loader, so you can always install another one over it or go back to the official M-VAVE firmware.',
-                'Presets saved with 1.0 do not load in 1.1 (the format changed with the 64 steps).',
+                'Updating keeps your presets and your OPTIONS.',
             ],
             'credits_title' => 'Credits and licence',
             'credits'  => [
@@ -315,28 +326,29 @@ function animatek_atek303_fm1_copy( string $lang ): array {
     return [
         'kicker'   => 'Firmware para M-VAVE FM-1 · Versión ' . $v . ' · GPLv3',
         'subtitle' => 'El 303 de VCV Rack, dentro del FM-1.',
-        'lead'     => 'La voz del ATEK303 y su generador de patrones acid, en un sinte de bolsillo. Pulsas PLAY y suena una línea; giras los knobs y se mueve. Sin ordenador y sin cables, si no quieres.',
-        'links'    => [ 'Tocar en el navegador', 'Descargar ' . $v, 'Firmware Hub', 'Cheat sheet', 'Novedades', 'Código' ],
+        'lead'     => 'La voz del ATEK303 y su generador de patrones acid, en un sinte de bolsillo. Pulsas PLAY y suena una línea; giras los knobs y se mueve. Y ahora un editor web pone el sonido entero, los pasos y los presets en la pantalla grande, y suena en el navegador aunque no tengas un FM-1.',
+        'links'    => [ 'Tocar en el navegador', 'Editor web', 'Descargar ' . $v, 'Firmware Hub', 'Cheat sheet', 'Novedades', 'Código' ],
         'more'     => [ 'Leer el manual', 'ATEK303 en VCV Rack' ],
+        'shot'     => [ 'El editor web del ATEK303: los 32 knobs en un panel, el viaje en bici en el visor y los botones del patrón', 'El editor web sonando en el navegador, sin FM-1. Pulsa la imagen para abrirlo.' ],
         'features' => [
-            'La voz del ATEK303'           => 'El mismo motor que el módulo de VCV Rack: Open303 con el oscilador y el filtro de diodos de ATEK, modelados sobre el esquema del 303. Comparado con el original, la diferencia queda a -51 dB: es el mismo sonido. Con su ajuste fino, como en VCV.',
+            'La voz del ATEK303'           => 'El mismo motor que el módulo de VCV Rack: Open303 con el oscilador y el filtro de diodos de ATEK, modelados sobre el esquema del 303, 14 osciladores en WAVE y el ajuste fino del módulo. Comparado con el original, la diferencia queda a -51 dB: es el mismo sonido.',
             'El generador de patrones acid' => 'SEQ crea una línea nueva de hasta 64 pasos; las mutaciones cambian el ritmo, las octavas o los slides y acentos. Es el algoritmo del ATEK303 SEQ: la misma semilla da el mismo patrón en VCV y en el FM-1.',
+            'Editor web'                   => 'Todos los knobs en un panel, en los dos sentidos: los giras en la pantalla o en el FM-1. Una hoja de patrón del 303 para pintar los 64 pasos con el ratón, los presets como archivos y el viaje en bici en el visor. Sin FM-1 suena en el navegador; al conectar uno pasa a ser su editor.',
             'Efectos en estéreo'           => 'Distorsión (overdrive, RAT o fuzz), chorus o flanger, delay ping-pong sincronizado al tempo y una reverb de placa. A la salida, un limitador que sube el volumen sin recortar.',
-            'Editor de pasos y presets'     => 'Un piano roll por páginas de 16 pasos para retocar el patrón nota a nota, 12 presets de fábrica y 32 huecos con pantalla de guardar y confirmación.',
-            'MIDI de entrada y salida'      => 'Notas, CC y reloj de entrada; las notas del secuenciador y el reloj salen por USB, para grabar la línea en el DAW o tocar otro sinte con ella.',
-            'Pruébalo en el navegador'      => 'El mismo firmware compilado para la web: el FM-1 en pantalla, con sonido, sin instalar nada.',
+            'Editor de pasos y presets'     => 'Un piano roll por páginas de 16 pasos para retocar el patrón nota a nota, 15 presets de fábrica y 32 huecos con pantalla de guardar y confirmación.',
+            'MIDI de entrada y salida'      => 'Notas, CC del 74 al 80 y reloj de entrada; las notas del secuenciador, el reloj y, si quieres, los cuatro knobs (CC 74 a 77) salen por USB, para grabar la línea en el DAW o tocar otro sinte con ella.',
         ],
         'gallery_title' => 'Las pantallas',
         'gallery'  => [
-            'seq'          => 'Sonando: el nombre del preset, los cuatro knobs del filtro y la tira de pasos, con el que suena enmarcado. Arriba a la derecha, la batería.',
-            'delay'        => 'Página DELAY: el ping-pong sigue el tempo. Abajo, el navegador de páginas.',
-            'editor'       => 'El editor de pasos: la nota en el piano roll; octava, gate, acento y slide debajo.',
-            'presets'      => 'La lista de presets: se cargan al pasar por ellos; sonando, el cambio espera al final del patrón (NEXT).',
-            'save'         => 'SAVE: hueco y nombre. Sobre un hueco ocupado avisa con OVERWRITE…',
-            'overwrite'    => '…y pregunta antes de pisarlo: NO / YES.',
-            'options'      => 'OPTIONS (OCT− + HOME): color, canales MIDI, notas y reloj de salida.',
-            'options-fine' => 'El ajuste fino del módulo de VCV, en el mismo menú.',
-            'amber'        => 'El tema AMBER, uno de los cinco colores de fm1-base, además del azul de Animatek.',
+            'seq'       => 'Sonando: los cuatro knobs de la página como diales y, encima, un viaje por 12 paisajes al tempo. Las rayas de la carretera son el patrón: gris una nota, amarillo un acento, cyan un slide.',
+            'patt'      => 'Página PATT: DENSITY, RANGE, ACCENTS y SLIDES regeneran el patrón desde su semilla. LOCK en la carretera: SEQ muta en vez de crear uno nuevo.',
+            'delay'     => 'Página DELAY: el ping-pong sigue el tempo. Abajo, las páginas separadas por puntos.',
+            'editor'    => 'El editor de pasos: la nota en el piano roll; octava, gate, acento y slide debajo.',
+            'save'      => 'SAVE: hueco y un nombre acid nuevo.',
+            'overwrite' => 'Sobre un hueco ocupado pregunta antes de pisarlo: NO / YES.',
+            'options'   => 'OPTIONS: color (los seis de los módulos de Animatek para VCV), canales MIDI, notas, reloj y knobs de salida, CLK OFFSET.',
+            'cutmin'    => 'El ajuste fino del módulo de VCV y CUTOFF MIN: el corte hasta 60 o 30 Hz.',
+            'intro'     => 'La intro al encender: los paisajes pasan hasta llegar a la montaña.',
         ],
         'manual_kicker' => 'Manual',
         'manual_title'  => 'Cómo se usa',
@@ -344,22 +356,23 @@ function animatek_atek303_fm1_copy( string $lang ): array {
         'buttons'  => [
             [ 'PLAY', 'Arranca y para el secuenciador. Si le llega reloj MIDI, lo sigue.' ],
             [ 'SEQ', 'Un patrón nuevo (semilla nueva). Sonando, entra en el siguiente compás. Con LOCK activo, muta las tres capas en lugar de crear uno nuevo.' ],
+            [ 'OCT− + SEQ', 'LOCK: SEQ muta en vez de crear una semilla nueva (SEQ encendido).' ],
             [ 'ENV / LFO / ARP', 'Mutan el ritmo, las notas (octavas) y los slides y acentos de la página a la vista. En el editor, ENV pone o quita el acento y LFO el slide.' ],
             [ 'REC', 'Deshace la última mutación o edición.' ],
-            [ 'GLO', 'LOCK: SEQ muta en vez de crear una semilla nueva.' ],
-            [ 'EDIT', 'Abre y cierra el editor de pasos.' ],
-            [ 'FX', 'Salta a las páginas de efectos; pulsado otra vez, a la siguiente.' ],
+            [ 'EDIT', 'Editor de pasos → SEQ → PATT, por turnos.' ],
+            [ 'ALGO', 'WAVE, desde cualquier página.' ],
             [ 'HOME', 'Recorre VCF, VOICE, PATT y SEQ; desde el editor, la lista o un efecto, vuelve a VCF.' ],
-            [ 'OCT− + HOME', 'OPTIONS: color de la pantalla, canales MIDI, notas y reloj de salida, y el ajuste fino de la voz.' ],
+            [ 'GLO', 'OPTIONS (también OCT− + HOME): color, MIDI, CC de los knobs, ajuste fino y CUTOFF MIN.' ],
+            [ 'FX', 'Salta a las páginas de efectos; pulsado otra vez, a la siguiente.' ],
             [ 'SAVE', 'Abre la pantalla de guardar: hueco y nombre; sobre un hueco ocupado pregunta OVERWRITE? NO / YES.' ],
             [ 'OCT− / OCT+', 'La octava (OCT− al soltarlo, porque también sirve para combinaciones).' ],
             [ 'Teclas', 'Con el secuenciador parado, tocan la voz: legato hace slide y una pulsación fuerte es un acento. Con el secuenciador sonando, transportan el patrón: la tecla pasa a ser la nota base.' ],
         ],
         'pages_title' => 'Las páginas',
-        'pages_text'  => 'SELECT recorre las ocho páginas; cada una reparte cuatro parámetros en K1 a K4. El navegador al pie de la pantalla marca la página en la que estás.',
+        'pages_text'  => 'SELECT recorre las ocho páginas; cada una reparte cuatro parámetros en K1 a K4. El menú al pie de la pantalla marca la página en la que estás.',
         'pages'    => [
             [ 'VCF', 'CUTOFF, RESO, ENV MOD, DECAY' ],
-            [ 'VOICE', 'ACCENT, TUNE, WAVE (sierra o cuadrada), GATE (duración de las notas del secuenciador)' ],
+            [ 'VOICE', 'ACCENT, TUNE, WAVE (14 osciladores: sierra, cuadrada y combinaciones), GATE (duración de las notas del secuenciador)' ],
             [ 'PATT', 'DENSITY, RANGE, ACCENTS, SLIDES: el patrón vuelve a crecer desde su semilla al girarlos' ],
             [ 'SEQ', 'STEPS (1 a 64), SCALE, TEMPO, ROOT' ],
             [ 'DELAY', 'TIME (de 1/16 a 1/4 con puntillo), FEEDBACK, TONE, MIX' ],
@@ -371,45 +384,51 @@ function animatek_atek303_fm1_copy( string $lang ): array {
             'Primeros pasos' => [
                 'Pulsa PLAY: suena el preset 01, COSMIC TRAX.',
                 'Pulsa SEQ para generar otro patrón, o ENV, LFO y ARP para mutar el que suena. REC deshace.',
-                'Gira K1 a K4 para cambiar el sonido. SELECT cambia de página y el navegador de abajo te dice dónde estás.',
+                'Gira K1 a K4 para cambiar el sonido. SELECT cambia de página y el menú de abajo te dice dónde estás.',
                 'Pulsa una tecla mientras suena para transportar la línea.',
                 'Pulsa SAVE dos veces: se guarda como preset con un nombre acid.',
             ],
             'El secuenciador' => [
                 'Los patrones salen del generador del ATEK303 SEQ: grados de escala con su octava, ties, slides y acentos. SCALE y ROOT cambian la salida sin perder el patrón.',
-                'Hasta 64 pasos en cuatro páginas de 16: la tira enseña la página que suena, con cuatro marcas encima.',
+                'Hasta 64 pasos en cuatro páginas de 16. En pantalla, la carretera del viaje dibuja el patrón: una raya por paso, la que suena bajo la bici.',
                 'DENSITY, RANGE, ACCENTS y SLIDES regeneran el patrón desde la misma semilla en tiempo real: subir la densidad añade notas sin cambiar las que había.',
-                'Con reloj MIDI externo sigue START, STOP y CONTINUE, a seis pulsos por paso, clavado con el DAW. En pantalla, el tempo dice EXT.',
+                'Con reloj MIDI externo sigue START, STOP y CONTINUE, a seis pulsos por paso, clavado con el DAW. CLK OFFSET (OPTIONS) lo adelanta o retrasa unos milisegundos para cuadrarlo con otra máquina.',
             ],
             'El editor de pasos' => [
-                'EDIT lo abre. SELECT recorre los 16 pasos de la página y K4 cambia de página.',
-                'K1 cambia el gate (silencio, nota o tie), K2 la octava y K3 la nota de semitono en semitono. Una tecla pone la nota del paso y pasa al siguiente.',
+                'EDIT lo abre. SELECT recorre los pasos y la página le sigue.',
+                'K1 cambia la nota de semitono en semitono, K2 la octava, K3 el acento y el slide y K4 el gate (silencio, nota o tie). Una tecla pone la nota del paso y pasa al siguiente.',
                 'ENV pone o quita el acento y LFO el slide. Un slide hacia la misma nota suena legato, como en un 303.',
                 'OCT− mantenido y K4 cambian la longitud del patrón (de 1 a 64 pasos).',
             ],
+            'El editor web' => [
+                'Abre el editor en Chrome o Edge, conecta el FM-1 por USB y pulsa Connect FM-1: los 32 knobs salen en un panel y se mueven en los dos sentidos, y los LEDs siguen la página del FM-1.',
+                'STEP EDIT es una hoja de patrón del 303 con los 64 pasos: haz clic o arrastra para pintar notas, octavas, ties, acentos y slides.',
+                'PRESETS: cargar, guardar, renombrar (doble clic) y borrar, y guardarlos como archivos (.atek, uno; .atekbank, los 32). Con el botón derecho sobre un preset, todo a mano.',
+                '¿Sin FM-1? Play it here: el mismo ATEK303 suena en el navegador (también en el móvil) y las teclas del ordenador tocan notas. Conecta un FM-1 y el editor pasa a él.',
+            ],
             'Presets' => [
-                '12 presets de fábrica y 32 huecos en la memoria del FM-1, con copia de seguridad interna: un corte de luz a mitad de guardar no los pierde.',
+                '15 presets de fábrica y 32 huecos en la memoria del FM-1, con copia de seguridad interna: un corte de luz a mitad de guardar no los pierde.',
                 'Cada preset guarda el patrón (con su semilla y mutaciones), la voz, los efectos, el tempo, la escala, la raíz y la octava.',
                 'Gira PRESETS para abrir la lista: el cursor carga cada preset al pasar. Sonando, el cambio espera al final del patrón, como en un 303 (NEXT). ENV dos veces borra el seleccionado y HOME cierra la lista.',
-                'Los presets se pueden copiar al ordenador y devolver por USB con la herramienta de copia de fm1-base.',
+                'Los presets se pueden copiar al ordenador y devolver desde el navegador (página Backup) o desde el editor web.',
             ],
-            'OPTIONS (OCT− + HOME)' => [
-                'COLOR: el azul de Animatek o los temas de fm1-base (verde, ámbar, cian, rojo y mono).',
-                'MIDI: canal de entrada (todos o uno), canal de salida, las notas del secuenciador por USB y el reloj de salida.',
-                'FINE TUNING: el mismo menú del ATEK303 de VCV: anchura de pulso, caídas del oscilador, drive del filtro, tiempo de slide, auto-legato, saturaciones, deriva analógica y unidad.',
+            'OPTIONS (GLO, u OCT− + HOME)' => [
+                'COLOR: los seis colores de los módulos de Animatek para VCV Rack.',
+                'MIDI: canales de entrada y salida, las notas del secuenciador y el reloj de salida, los knobs como CC 74 a 77 (KNOB CC OUT) y CLK OFFSET.',
+                'FINE TUNING: el mismo menú del ATEK303 de VCV (anchura de pulso, caídas del oscilador, drive del filtro, tiempo de slide, auto-legato, saturaciones, deriva analógica y unidad) y CUTOFF MIN: el fondo del corte en 314 Hz (el del 303), 60 o 30 Hz.',
                 'Las opciones son del aparato, no de los presets, y se guardan al cerrar.',
             ],
             'MIDI' => [
                 'Entrada por USB y por el minijack TRS: con el secuenciador parado, las notas tocan la voz (velocidad 100 o más: acento; notas solapadas: slide); sonando, transportan el patrón.',
-                'CC 74 cutoff, 71 resonancia, 75 env mod, 76 decay, 77 accent, 78 tune y 79 wave.',
-                'Salida por USB: las teclas y las notas del secuenciador (acento con velocidad 127) y, si se activa, el reloj.',
+                'CC 74 cutoff, 75 resonancia, 76 env mod, 77 decay, 78 accent, 79 tune y 80 wave.',
+                'Salida solo por USB (el minijack es de entrada): las teclas y las notas del secuenciador (acento con velocidad 127) y, si se activan, el reloj y los knobs.',
             ],
         ],
         'install_title' => 'Instalación',
         'install'  => [
-            'Descarga el archivo .fwsc de la release ' . $v . ' en GitHub e instálalo con el instalador web de la comunidad (Chrome o Edge) o con el script fm1_install.py de fm1-base. Está enviado también a The Firmware Hub, para instalarlo desde allí con un clic.',
+            'Instálalo desde The Firmware Hub, o desde el navegador con nuestro instalador (Chrome o Edge, por USB), o descarga el archivo .fwsc de la release ' . $v . ' en GitHub.',
             'Probado en un FM-1 real: se instala desde el firmware oficial V15 y desde otro firmware, y se puede salir de él. Lleva la vía de actualización de la comunidad, así que siempre se puede instalar otro encima o volver al oficial de M-VAVE.',
-            'Los presets guardados con la 1.0 no se cargan en la 1.1 (el formato cambió con los 64 pasos).',
+            'Al actualizar se conservan tus presets y tus OPTIONS.',
         ],
         'credits_title' => 'Créditos y licencia',
         'credits'  => [
@@ -435,11 +454,12 @@ function animatek_atek303_fm1_render( string $lang = 'es' ): void {
     };
     $icon_links = [
         [ 'icon' => 'play', 'color' => '#22C55E', 'url' => $links['play'], 'label' => $c['links'][0], 'external' => true ],
-        [ 'icon' => 'download', 'color' => '#2C7FFF', 'url' => $links['fwsc'], 'label' => $c['links'][1] ],
-        [ 'icon' => 'plug', 'color' => '#EC4899', 'url' => $links['hub'], 'label' => $c['links'][2], 'external' => true ],
-        [ 'icon' => 'doc', 'color' => '#A855F7', 'url' => $links['cheat'], 'label' => $c['links'][3], 'external' => true ],
-        [ 'icon' => 'notes', 'color' => '#FD9A00', 'url' => $links['release'], 'label' => $c['links'][4], 'external' => true ],
-        [ 'icon' => 'code', 'color' => '#9CA3AF', 'url' => $links['code'], 'label' => $c['links'][5], 'external' => true ],
+        [ 'icon' => 'sliders', 'color' => '#22D3EE', 'url' => $links['editor'], 'label' => $c['links'][1], 'external' => true ],
+        [ 'icon' => 'download', 'color' => '#2C7FFF', 'url' => $links['fwsc'], 'label' => $c['links'][2] ],
+        [ 'icon' => 'plug', 'color' => '#EC4899', 'url' => $links['hub'], 'label' => $c['links'][3], 'external' => true ],
+        [ 'icon' => 'doc', 'color' => '#A855F7', 'url' => $links['cheat'], 'label' => $c['links'][4], 'external' => true ],
+        [ 'icon' => 'notes', 'color' => '#FD9A00', 'url' => $links['release'], 'label' => $c['links'][5], 'external' => true ],
+        [ 'icon' => 'code', 'color' => '#9CA3AF', 'url' => $links['code'], 'label' => $c['links'][6], 'external' => true ],
     ];
     ?>
     <main id="primary" class="bg-zinc-100 text-zinc-950 dark:bg-zinc-950 dark:text-white">

@@ -2,6 +2,19 @@
 
 All notable changes to TailPress will be documented in this file.
 
+## [5.10.6] - 2026-12-01
+
+### Cambiado — Claude
+- **La página del ATEK303 para el FM-1 (`/atek303-fm1/`, `/atek303-fm1-eng/`), al día con la 1.6.1** (estaba en la
+  1.1). `ATEK303_FM1_VERSION` a 1.6.1 (descarga y release); enlace nuevo **Editor web** (icono de deslizadores) y la
+  cabecera, con una captura del editor sonando en el navegador, lleva a él (también en `/fm1/`). Tarjeta nueva del
+  editor web; manual con su apartado (conectar el FM-1, STEP EDIT, PRESETS y «Play it here» sin FM-1), los botones de
+  la 1.6.1 (OCT− + SEQ es LOCK, GLO abre OPTIONS, ALGO es WAVE), WAVE con 14 osciladores, 15 presets de fábrica, OPTIONS
+  con los seis colores de VCV, KNOB CC OUT, CLK OFFSET y CUTOFF MIN (314, 60 o 30 Hz), el mapa de CC nuevo (74 a 80) y
+  la salida MIDI solo por USB. Galería con las pantallas de la 1.6.1 sacadas del simulador (diales y el viaje con la
+  carretera del patrón, PATT con LOCK, DELAY, editor, SAVE, OVERWRITE, OPTIONS, CUTOFF MIN y la intro); fuera las tres
+  capturas viejas que ya no se usaban (`presets`, `options-fine`, `amber`).
+
 ## [5.10.5] - 2026-11-26
 
 ### Añadido — Claude
