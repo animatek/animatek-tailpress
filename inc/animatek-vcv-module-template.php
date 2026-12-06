@@ -314,83 +314,39 @@ function animatek_vcv_modules_data(): array {
     return animatek_vcv_catalog_extend( $modules );
 }
 
+/**
+ * La ruta de arriba de las páginas de software («Software › VCV Rack › UZZ»). Sustituye al
+ * menú de pastillas que repetía todos los productos en cada página. El botón EN/ES lo pone
+ * cada página a su lado, como antes.
+ */
 function animatek_vcv_modules_nav( string $current_slug, string $locale = 'es' ): void {
     $is_en   = 'en' === $locale;
     $suffix  = $is_en ? '-eng' : '';
-    $current = preg_replace( '/-eng$/', '', $current_slug );
+    $current = preg_replace( '/-eng(?=$|\/)/', '', $current_slug );
 
-    $vcv_modules = [
-        'ultimate-ztep-zequencer-vcvrack' => 'UZZ',
-        'unit-d'                          => 'UNIT-D',
-        'oxi-cv'                          => 'OXI-CV',
-        'apc40-ctrl'                      => 'APC40 CTRL',
-        'blank-3'                         => 'BLANK 3',
+    $software = [ 'Software', home_url( '/software' . $suffix . '/' ) ];
+    $nme      = [ 'Animatek NME', home_url( '/animatek-nme' . $suffix . '/' ) ];
+    $vcv      = [ 'VCV Rack', animatek_vcv_category_url( $is_en ) ];
+
+    $trails = [
+        'animatek-nme'                    => [ $software, [ 'Animatek NME', '' ] ],
+        'animatek-nme/manual'             => [ $software, $nme, [ $is_en ? 'Manual' : 'Manual', '' ] ],
+        'g1-emu'                          => [ $software, [ 'G1-Emu', '' ] ],
+        'ultimate-ztep-zequencer'         => [ $software, [ 'Ableton Live', '' ], [ 'UZZ', '' ] ],
+        'ultimate-ztep-zequencer-vcvrack' => [ $software, $vcv, [ 'UZZ', '' ] ],
+        'oxi-cv'                          => [ $software, $vcv, [ 'ONE', '' ] ],
     ];
-
-    $families = [
-        'g1' => [
-            'label' => 'G1-Emu',
-            'url'   => '/g1-emu' . $suffix . '/',
-            'slugs' => [ 'g1-emu' ],
-        ],
-        'nme' => [
-            'label' => 'Animatek NME',
-            'url'   => '/animatek-nme' . $suffix . '/',
-            'slugs' => [ 'animatek-nme' ],
-        ],
-        'vcv' => [
-            'label' => 'VCV Rack',
-            'url'   => '/software' . $suffix . '/vcv-rack/',
-            'slugs' => array_merge( array_keys( $vcv_modules ), [ 'multi' ] ),
-        ],
-        'max' => [
-            'label' => 'Max for Live',
-            'url'   => '/ultimate-ztep-zequencer' . $suffix . '/',
-            'slugs' => [ 'ultimate-ztep-zequencer' ],
-        ],
-    ];
-
-    $current_family = '';
-    foreach ( $families as $key => $family ) {
-        if ( in_array( $current, $family['slugs'], true ) ) {
-            $current_family = $key;
-            break;
-        }
-    }
-
-    $pill_active = 'px-3 py-1.5 rounded-full text-xs font-semibold bg-primary text-white shadow-sm';
-    $pill_link   = 'px-3 py-1.5 rounded-full text-xs font-semibold text-slate-700 hover:text-primary hover:bg-slate-100 transition';
+    $trail = $trails[ $current ] ?? [ $software ];
     ?>
-    <nav class="inline-flex flex-wrap items-center gap-1 p-1 rounded-full bg-white border border-slate-200 shadow-sm" aria-label="Software Animatek">
-        <a href="<?php echo esc_url( home_url( '/software' . $suffix . '/' ) ); ?>" class="<?php echo esc_attr( $pill_link ); ?> inline-flex items-center gap-1.5">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="3" width="7" height="7" rx="1"/>
-                <rect x="14" y="3" width="7" height="7" rx="1"/>
-                <rect x="3" y="14" width="7" height="7" rx="1"/>
-                <rect x="14" y="14" width="7" height="7" rx="1"/>
-            </svg>
-            Software
-        </a>
-        <span class="h-4 w-px bg-slate-200" aria-hidden="true"></span>
-
-        <?php if ( 'vcv' === $current_family ) : ?>
-            <span class="px-2 text-[10px] font-bold uppercase tracking-widest text-slate-400">VCV Rack</span>
-            <?php foreach ( $vcv_modules as $slug => $label ) : ?>
-                <?php if ( $slug === $current ) : ?>
-                    <span class="<?php echo esc_attr( $pill_active ); ?>" aria-current="page"><?php echo esc_html( $label ); ?></span>
-                <?php else : ?>
-                    <a href="<?php echo esc_url( home_url( '/' . $slug . $suffix . '/' ) ); ?>" class="<?php echo esc_attr( $pill_link ); ?>"><?php echo esc_html( $label ); ?></a>
-                <?php endif; ?>
-            <?php endforeach; ?>
-        <?php else : ?>
-            <?php foreach ( $families as $key => $family ) : ?>
-                <?php if ( $key === $current_family ) : ?>
-                    <span class="<?php echo esc_attr( $pill_active ); ?>" aria-current="page"><?php echo esc_html( $family['label'] ); ?></span>
-                <?php else : ?>
-                    <a href="<?php echo esc_url( home_url( $family['url'] ) ); ?>" class="<?php echo esc_attr( $pill_link ); ?>"><?php echo esc_html( $family['label'] ); ?></a>
-                <?php endif; ?>
-            <?php endforeach; ?>
-        <?php endif; ?>
+    <nav class="animatek-software-ruta flex flex-wrap items-center gap-2 text-base font-semibold text-slate-500 dark:text-slate-400" aria-label="<?php echo esc_attr( $is_en ? 'Breadcrumb' : 'Ruta' ); ?>">
+        <?php foreach ( $trail as $n => [ $label, $url ] ) : ?>
+            <?php if ( $n > 0 ) : ?><span aria-hidden="true">›</span><?php endif; ?>
+            <?php if ( $url ) : ?>
+                <a href="<?php echo esc_url( $url ); ?>" class="text-primary hover:underline dark:text-sky-300"><?php echo esc_html( $label ); ?></a>
+            <?php else : ?>
+                <span aria-current="page"><?php echo esc_html( $label ); ?></span>
+            <?php endif; ?>
+        <?php endforeach; ?>
     </nav>
     <?php
 }

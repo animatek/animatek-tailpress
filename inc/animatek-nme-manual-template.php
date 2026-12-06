@@ -120,7 +120,7 @@ function animatek_nme_manual_render_page( string $locale = 'es' ): void {
 
 				<div class="mb-8 flex flex-wrap items-center gap-3">
 					<div class="animatek-nme-software-nav">
-						<?php animatek_vcv_modules_nav( $is_en ? 'animatek-nme-eng' : 'animatek-nme', $is_en ? 'en' : 'es' ); ?>
+						<?php animatek_vcv_modules_nav( 'animatek-nme/manual', $is_en ? 'en' : 'es' ); ?>
 					</div>
 					<a href="<?php echo esc_url( $copy['back_url'] ); ?>" class="<?php echo esc_attr( $button_lang ); ?>">
 						<svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

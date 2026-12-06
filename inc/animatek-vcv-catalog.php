@@ -100,6 +100,8 @@ function animatek_vcv_pairs(): array {
         'blank-3'       => 'blank-acid',
         'blank-acid'    => 'blank-3',
         'fm1-control'   => 'atek303',
+        'uzz-vcv'       => 'uzz-x',
+        'oxi-cv'        => 'multi',
     ];
 }
 
@@ -108,6 +110,7 @@ function animatek_vcv_glued( string $key ): array {
     $groups = [
         'eclipse'       => [ 'eclipse', 'eclipse-pitch' ],
         'eclipse-pitch' => [ 'eclipse', 'eclipse-pitch' ],
+        'oxi-cv'        => [ 'oxi-cv', 'multi' ],
     ];
 
     return $groups[ $key ] ?? [ $key ];
@@ -216,9 +219,56 @@ function animatek_vcv_catalog_modules(): array {
     ];
 }
 
-/** Las fichas de los seis módulos que hasta ahora solo enlazaban a su manual. */
+/**
+ * Las fichas de los módulos que solo enlazaban a su manual, y las de UZZ y ONE, que conservan
+ * su dirección de siempre (/ultimate-ztep-zequencer-vcvrack/ y /oxi-cv/).
+ */
 function animatek_vcv_catalog_fichas(): array {
     return [
+        'uzz-vcv' => [
+            'intro' => 'Secuenciador de 16 pasos para VCV Rack. Cada paso tiene pitch, octava, duración, dos modulaciones y un mando de probabilidad o pulsos. Nació como dispositivo de Max for Live y conserva su idea: improvisar con estructura, en directo o en el estudio.',
+            'features' => [
+                [ 'Siete valores por paso', 'Pitch, octava, duración, Mod 1, Mod 2 y Prob/Pulse, con una ventana activa que da la vuelta.' ],
+                [ 'Ocho modos de paso', 'Normal, silencio, salto, acumulador arriba y abajo, ratchet, gate mantenido y repetir el anterior.' ],
+                [ 'Diez direcciones', 'Adelante, atrás, péndulo, aleatorio, deambular, pares e impares, saltos y desde o hacia el centro.' ],
+                [ 'Reloj y swing', 'De ÷8 a ×8, con swing para el groove y polirritmias.' ],
+                [ 'Acumulador y slew', 'Semitonos que se suman en cada vuelta, y portamento de 0 a 2 s.' ],
+                [ 'Azar por fila', 'Un botón y una entrada de trigger para cada fila, y flechas para desplazar los valores.' ],
+            ],
+            'inputs' => [ 'CLK', 'RST', 'TRANSPOSE', 'RND PITCH', 'RND OCT', 'RND MODE', 'RND DUR', 'RND MOD1', 'RND MOD2', 'RND PROB' ],
+            'outputs' => [ 'V/OCT', 'GATE', 'STEP GATES', 'MOD 1', 'MOD 2', 'EOC' ],
+            'video_url' => 'https://www.youtube.com/embed/r3QMHA-M_ZM?start=598',
+            'video_title' => 'UZZ en el resumen de módulos de Omri Cohen',
+            'video_quote' => 'Omri Cohen destacó UZZ en su resumen de módulos.',
+            'video_date' => '',
+            'course' => [
+                'url' => '/cursos/curso-uzz/',
+                'image' => 'https://animatek.net/wp-content/uploads/2025/11/UZZ_Curso.webp',
+            ],
+        ],
+        'oxi-cv' => [
+            'title' => 'ONE',
+            'subtitle' => 'Oxi One MIDI-to-CV (OXI-CV)',
+            'badge' => 'VCV Rack · ' . animatek_vcv_plugin_version() . ' · 8 HP',
+            'alt' => 'ONE (OXI-CV), MIDI-to-CV module for the Oxi One in VCV Rack, with its MULTI expander',
+            'features_title' => '',
+            'lead' => [],
+            'manual_url' => 'https://github.com/animatek/UZZ-VCV-RACK/blob/main/Manuals/ONE_MULTI_Manual_EN.md',
+            'manual_url_es' => 'https://github.com/animatek/UZZ-VCV-RACK/blob/main/Manuals/ONE_MULTI_Manual_ES.md',
+            'intro' => 'MIDI a CV pensado para el secuenciador Oxi One (antes se llamaba OXI-CV). Cubre sus modos Mono, Poly, Chord, Multitrack y Matriceal, y su expansor MULTI, pegado a la derecha, separa hasta ocho canales.',
+            'features' => [
+                [ 'Una voz completa', 'V/OCT, GATE y VELOCITY para tocar una voz desde el Oxi One.' ],
+                [ 'Ocho CC', 'Ocho salidas de Control Change, con el CC que elijas en cada una.' ],
+                [ 'Reloj y transporte', 'Clock, CLK/n y Run, sincronizados con el Oxi One.' ],
+                [ 'MULTI', 'El expansor de 10 HP: ocho pistas con V/OCT, GATE y VELOCITY propias.' ],
+            ],
+            'inputs' => [ 'MIDI' ],
+            'outputs' => [ 'V/OCT', 'GATE', 'VEL', 'CC 1–8', 'CLOCK', 'CLK/n', 'RUN' ],
+        ],
+        'multi' => [
+            'manual_url' => 'https://github.com/animatek/UZZ-VCV-RACK/blob/main/Manuals/ONE_MULTI_Manual_EN.md',
+            'manual_url_es' => 'https://github.com/animatek/UZZ-VCV-RACK/blob/main/Manuals/ONE_MULTI_Manual_ES.md',
+        ],
         'atek303' => [
             'features' => [
                 [ 'Voz acid', 'Oscilador de sierra o cuadrada, filtro resonante y envolvente de decay.' ],
@@ -328,6 +378,30 @@ function animatek_vcv_catalog_extend( array $modules ): array {
 /** El inglés de lo que añade el catálogo. */
 function animatek_vcv_catalog_en( string $key ): array {
     $copy = [
+        'uzz-vcv' => [
+            'intro' => 'A 16-step sequencer for VCV Rack. Every step has pitch, octave, duration, two modulations and a probability or pulse knob. It started as a Max for Live device and keeps its idea: structured improvisation, live or in the studio.',
+            'features' => [
+                [ 'Seven values per step', 'Pitch, octave, duration, Mod 1, Mod 2 and Prob/Pulse, with an active window that wraps around.' ],
+                [ 'Eight step modes', 'Normal, rest, skip, accumulator up and down, ratchet, held gate and repeat the previous one.' ],
+                [ 'Ten directions', 'Forward, backward, pendulum, random, wander, odd and even, jumps, and to or from the centre.' ],
+                [ 'Clock and swing', 'From ÷8 to ×8, with swing for groove and polyrhythms.' ],
+                [ 'Accumulator and slew', 'Semitones that add up on every pass, and portamento from 0 to 2 s.' ],
+                [ 'Randomise by row', 'A button and a trigger input for every row, and arrows to shift the values.' ],
+            ],
+            'video_title' => 'UZZ in Omri Cohen\'s module roundup',
+            'video_quote' => 'Omri Cohen featured UZZ in his module roundup.',
+        ],
+        'oxi-cv' => [
+            'intro' => 'MIDI to CV made for the Oxi One sequencer (it used to be called OXI-CV). It covers its Mono, Poly, Chord, Multitrack and Matriceal modes, and its MULTI expander, glued to its right, splits up to eight channels.',
+            'features' => [
+                [ 'A full voice', 'V/OCT, GATE and VELOCITY to play one voice from the Oxi One.' ],
+                [ 'Eight CCs', 'Eight Control Change outputs, each with the CC you choose.' ],
+                [ 'Clock and transport', 'Clock, CLK/n and Run, in sync with the Oxi One.' ],
+                [ 'MULTI', 'The 10 HP expander: eight tracks with their own V/OCT, GATE and VELOCITY.' ],
+            ],
+            'lead' => [],
+            'features_title' => '',
+        ],
         'eclipse' => [
             'intro' => 'A dual Euclidean sequencer: two rhythms drawn as two rings in one circle. The outer ring follows the clock and the inner one runs multiplied or divided. Each ring has its own output, and AND, OR and XOR of the two come out as gates of their own: two rhythms in, five out.',
             'features' => [
@@ -531,6 +605,10 @@ function animatek_software_styles(): void {
     .atk-sw .sw-foto{position:relative;display:flex;justify-content:center;gap:3px;padding:30px 0}
     .atk-sw .sw-foto img{position:relative;height:480px;width:auto;max-width:100%;object-fit:contain}
     .atk-sw .sw-foto.ancha img{height:auto;width:100%}
+    .atk-sw .sw-ficha.ancha{grid-template-columns:minmax(0,1fr);gap:30px}
+    .atk-sw .sw-ficha.ancha .sw-foto{padding:10px 0 0}
+    .atk-sw .sw-par img.sw-curso{height:150px;max-width:40%;border-radius:12px;object-fit:cover}
+    .atk-sw .sw-bloque[id]{scroll-margin-top:20px}
     .atk-sw .sw-ficha h1{font-size:clamp(44px,6.5vw,68px);margin:0 0 10px}
     .atk-sw .sw-ficha .lead{font-size:23px;color:var(--sw-sky);font-weight:600;margin:0 0 14px}
     .atk-sw .sw-ficha .intro{font-size:19px;color:#CBD5E1;margin:0 0 22px}
@@ -773,7 +851,7 @@ function animatek_vcv_ficha_render( string $key, string $locale = 'es' ): void {
                 <a class="sw-lang" href="<?php echo esc_url( $other ); ?>" hreflang="<?php echo $is_en ? 'es' : 'en'; ?>"><?php echo $is_en ? 'ES' : 'EN'; ?></a>
             </div>
 
-            <section class="sw-ficha">
+            <section class="sw-ficha<?php echo $item['hp'] > 20 ? ' ancha' : ''; ?>">
                 <div class="sw-foto<?php echo $item['hp'] > 20 ? ' ancha' : ''; ?>">
                     <?php foreach ( $glued as $g ) : ?>
                         <img src="<?php echo esc_url( $catalog[ $g ]['shot'] ); ?>" alt="<?php echo esc_attr( $g === $key ? ( $module['alt'] ?? $item['name'] ) : $catalog[ $g ]['name'] ); ?>">
@@ -834,8 +912,21 @@ function animatek_vcv_ficha_render( string $key, string $locale = 'es' ): void {
                 </section>
             <?php endif; ?>
 
-            <?php if ( $pair && isset( $modules[ $pair ], $catalog[ $pair ] ) ) : ?>
+            <?php if ( ! empty( $module['course'] ) ) : ?>
                 <section class="sw-bloque">
+                    <a class="sw-par" href="<?php echo esc_url( home_url( $module['course']['url'] ) ); ?>">
+                        <img src="<?php echo esc_url( $module['course']['image'] ); ?>" alt="" loading="lazy" class="sw-curso">
+                        <div>
+                            <span class="sw-kicker azul"><?php echo esc_html( $t( 'Curso gratis', 'Free course' ) ); ?></span>
+                            <b><?php echo esc_html( sprintf( $t( 'Aprende %s paso a paso →', 'Learn %s step by step →' ), $item['name'] ) ); ?></b>
+                            <p><?php echo esc_html( $t( 'De cero a improvisar patrones complejos, en directo o en el estudio.', 'From scratch to improvising complex patterns, live or in the studio.' ) ); ?></p>
+                        </div>
+                    </a>
+                </section>
+            <?php endif; ?>
+
+            <?php if ( $pair && isset( $modules[ $pair ], $catalog[ $pair ] ) ) : ?>
+                <section class="sw-bloque" id="<?php echo esc_attr( $pair ); ?>">
                     <h2><?php echo esc_html( $t( 'Va mejor con', 'Goes well with' ) ); ?></h2>
                     <a class="sw-par" href="<?php echo esc_url( animatek_vcv_module_url( $modules[ $pair ], $is_en ) ); ?>">
                         <img src="<?php echo esc_url( $catalog[ $pair ]['shot'] ); ?>" alt="" loading="lazy">
@@ -849,7 +940,7 @@ function animatek_vcv_ficha_render( string $key, string $locale = 'es' ): void {
 
             <?php if ( $siblings ) : ?>
                 <section class="sw-bloque sw-fin">
-                    <h2><?php echo esc_html( sprintf( $t( 'Más %s', 'More %s' ), mb_strtolower( $fam_name ) ) ); ?></h2>
+                    <h2><?php echo esc_html( sprintf( $t( 'Más en %s', 'More in %s' ), $fam_name ) ); ?></h2>
                     <div class="sw-mas">
                         <?php foreach ( $siblings as $skey => $sitem ) : ?>
                             <a href="<?php echo esc_url( animatek_vcv_module_url( $modules[ $skey ], $is_en ) ); ?>">

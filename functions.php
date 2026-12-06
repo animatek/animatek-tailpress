@@ -1585,3 +1585,27 @@ function animatek_vcv_lab_form_action(): string {
 function animatek_vcv_lab_storage_key(): string {
 	return 'vcv_lab_unlocked';
 }
+
+/**
+ * Las páginas de software llevan los títulos en blanco, como las cuatro puertas: el modo
+ * oscuro del tema (dark.css) pinta h1 y h2 de azul con !important en toda la web.
+ */
+function animatek_is_software_path( string $path = '' ): bool {
+    $path = '' === $path ? animatek_current_request_path() : $path;
+
+    return (bool) preg_match( '#^(software|animatek-nme|g1-emu|fm1|atek303-fm1|ultimate-ztep-zequencer|ultimate-ztep-zequencer-vcvrack|unit-d|apc40-ctrl|blank-?3|oxi-cv)(-eng)?(/|$)#', $path );
+}
+
+add_filter( 'body_class', static function ( array $classes ): array {
+    if ( animatek_is_software_path() ) {
+        $classes[] = 'animatek-software';
+    }
+    return $classes;
+} );
+
+add_action( 'wp_head', static function (): void {
+    if ( ! animatek_is_software_path() ) {
+        return;
+    }
+    echo '<style id="animatek-software-titulos">[data-theme="dark"] body.animatek-software main h1,[data-theme="dark"] body.animatek-software main h2,[data-theme="dark"] body.animatek-software main h3{color:#fff!important}</style>' . "\n";
+}, 30 );
