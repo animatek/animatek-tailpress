@@ -2,6 +2,20 @@
 
 All notable changes to TailPress will be documented in this file.
 
+## [5.13.0] - 2026-12-06
+
+### Añadido — Claude
+- **`/labs/`**, página virtual con tres puertas (VCV Rack Lab, Bitwig Lab, FM-1 Lab), «Cómo funciona» y enlace a
+  `/empezar/` (`inc/animatek-labs.php`, datos en `animatek_labs()`). Con su contexto SEO. El elemento «Labs» del menú
+  se añade a mano en Apariencia → Menús.
+- **«Empieza gratis» en la portada**, bajo la cabecera: los tres Labs en pequeño y «Ver los Labs →».
+
+### Cambiado — Claude
+- El texto de la barra de Labs lleva a `/labs/`.
+- El bloque del final de las entradas (`block-explora`) enseña también el FM-1 Lab.
+- Enlaces cruzados: las fichas de VCV al VCV Rack Lab; `/atek303-fm1/` y `/fm1/` al FM-1 Lab.
+- FM-1 Lab: la charla con Juan Jiant (JIANT FM, `WM5n5ry_kZY`) la primera de «Los vídeos del FM-1», en dos columnas.
+
 ## [5.12.0] - 2026-12-06
 
 ### Cambiado — Claude
