@@ -2,6 +2,16 @@
 
 All notable changes to TailPress will be documented in this file.
 
+## [5.10.7] - 2026-12-06
+
+### Cambiado — Claude
+- **La página de Animatek NME (`/animatek-nme/`, `/animatek-nme-eng/`), al día con la 0.29** (el Beta log seguía en
+  la 0.13). Captura nueva de la interfaz (desde S3, `web/NME-029-web.jpg`); Beta log con lo de la 0.29 (aspecto
+  limpio, Apply, 200 %, temas Mono y Nord Classic, flotantes redimensionables, atajos editables, sesiones más
+  seguras); en las secciones, lo que faltaba desde la 0.13: varios sintes y G1-Emu por enlace directo, Micro Modular,
+  G1-Mods, bancos directos a la memoria, OS por MIDI, Patch Mutator tipo G2, teclado del ordenador, atajos, vistas
+  Zen/Performance y temas; plugin VST3/CLAP en el stack; «Lo próximo» con lo pendiente de verdad.
+
 ## [5.10.6] - 2026-12-01
 
 ### Cambiado — Claude
