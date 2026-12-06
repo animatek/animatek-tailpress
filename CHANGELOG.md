@@ -2,6 +2,23 @@
 
 All notable changes to TailPress will be documented in this file.
 
+## [5.11.0] - 2026-12-06
+
+### Añadido — Claude
+- **Software con cuatro puertas** (`/software/`, `/software-eng/`): la cabecera de siempre (ahora nombra el M-VAVE
+  FM-1), una puerta por instrumento (Nord Modular G1, VCV Rack, M-VAVE FM-1 y Ableton Live) y «Lo último». VCV lleva a
+  su categoría; las demás, directas al producto (Nord a NME, con enlace a G1-Emu). Cada producto sale una sola vez.
+  Las anclas viejas (`#vcv-rack`, `#animatek-nme`, `#max-for-live`) redirigen a su sitio.
+- **Categoría VCV Rack** (`/software/vcv-rack/`, `/software-eng/vcv-rack/`): los 17 módulos por familia
+  (secuenciadores, sonido, MIDI a CV y paneles), pestañas fijas, ECLIPSE y PITCH destacados y tres combinaciones.
+  Capturas nuevas de Rack 2.5.11 en `images/vcv/rack/`, todas con la misma luz y escala.
+- **Ficha nueva de módulo** (`animatek_vcv_ficha_render`): foto, una línea, datos, Library/Manual/GitHub, qué hace,
+  entradas y salidas, vídeo, «Va mejor con» y su familia. La usan los módulos sin página propia, bajo
+  `/software/vcv-rack/<módulo>/`, y UNIT-D, APC40 CTRL y BLANK 3 en sus direcciones de siempre.
+- **Entran ECLIPSE, ECLIPSE PITCH, FM1 CONTROL, BLANK ACID y UZZ-X**, y tienen ficha por primera vez ATEK303,
+  ATEK303 SEQ, CAP, BUS, ADSRTEK y FILTERTEK (antes enlazaban al manual). Datos en `inc/animatek-vcv-catalog.php`.
+- SEO, migas y sitemap de las rutas nuevas.
+
 ## [5.10.7] - 2026-12-06
 
 ### Cambiado — Claude
