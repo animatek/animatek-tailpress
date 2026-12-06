@@ -2,6 +2,18 @@
 
 All notable changes to TailPress will be documented in this file.
 
+## [5.11.1] - 2026-12-06
+
+### Cambiado — Claude
+- **Fuera el menú de pastillas** de Animatek NME, su manual, G1-Emu, UZZ para Live, UZZ para VCV y ONE:
+  `animatek_vcv_modules_nav` pinta ahora la ruta («Software › VCV Rack › UZZ»); el botón EN/ES de cada página se queda.
+- **Títulos en blanco en las páginas de software** (body class `animatek-software`): el modo oscuro del tema los
+  pintaba de azul con `!important`.
+- **ONE (antes OXI-CV) y UZZ para VCV pasan a la ficha del catálogo**, en sus direcciones de siempre. ONE corrige su
+  tamaño (8 HP, no 6), lleva MULTI pegado en la foto, enlaza al manual de ONE/MULTI y conserva `#multi`. UZZ conserva
+  modos, direcciones, puertos, el vídeo de Omri Cohen y el curso gratis; la foto va a todo lo ancho.
+- Fuera `animatek_ztep_vcv_render` (unas 770 líneas sin uso).
+
 ## [5.11.0] - 2026-12-06
 
 ### Añadido — Claude
