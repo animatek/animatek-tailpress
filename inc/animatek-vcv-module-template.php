@@ -1,7 +1,9 @@
 <?php
 
+require_once __DIR__ . '/animatek-vcv-catalog.php';
+
 function animatek_vcv_modules_data(): array {
-    return [
+    $modules = [
         'uzz-vcv' => [
             'title' => 'UZZ',
             'subtitle' => '16-Step Sequencer',
@@ -308,6 +310,8 @@ function animatek_vcv_modules_data(): array {
             'outputs' => [],
         ],
     ];
+
+    return animatek_vcv_catalog_extend( $modules );
 }
 
 function animatek_vcv_modules_nav( string $current_slug, string $locale = 'es' ): void {
@@ -336,7 +340,7 @@ function animatek_vcv_modules_nav( string $current_slug, string $locale = 'es' )
         ],
         'vcv' => [
             'label' => 'VCV Rack',
-            'url'   => '/software' . $suffix . '/#vcv-rack',
+            'url'   => '/software' . $suffix . '/vcv-rack/',
             'slugs' => array_merge( array_keys( $vcv_modules ), [ 'multi' ] ),
         ],
         'max' => [
@@ -392,12 +396,15 @@ function animatek_vcv_modules_nav( string $current_slug, string $locale = 'es' )
 }
 
 /**
- * Where a module links to: its own page, or its manual (English or Spanish) for the
- * modules that do not have a page yet.
+ * Where a module links to: its own page, its ficha under /software/vcv-rack/ (`catalog`),
+ * or, for MULTI, its section of the ONE page (`link`).
  */
 function animatek_vcv_module_url( array $item, bool $is_en ): string {
-    if ( isset( $item['page'] ) && false === $item['page'] ) {
-        return ( ! $is_en && ! empty( $item['manual_url_es'] ) ) ? $item['manual_url_es'] : $item['manual_url'];
+    if ( ! empty( $item['link'] ) ) {
+        return home_url( $item['link'][ $is_en ? 1 : 0 ] );
+    }
+    if ( ! empty( $item['catalog'] ) ) {
+        return animatek_vcv_category_url( $is_en ) . $item['catalog'] . '/';
     }
     return home_url( $is_en ? rtrim( $item['slug'], '/' ) . '-eng/' : $item['slug'] );
 }
@@ -512,236 +519,10 @@ function animatek_vcv_module_en_copy( string $module_slug ): array {
         ],
     ];
 
-    return $copy[ $module_slug ] ?? [];
+    return array_replace( $copy[ $module_slug ] ?? [], animatek_vcv_catalog_en( $module_slug ) );
 }
 
+/** UNIT-D, APC40 CTRL y BLANK 3 (y sus -eng) usan la ficha del catálogo, como los demás. */
 function animatek_vcv_module_render( string $module_slug, string $locale = 'es' ): void {
-    $modules = animatek_vcv_modules_data();
-    $module  = $modules[ $module_slug ] ?? null;
-
-    if ( ! $module ) {
-        return;
-    }
-
-    $is_en = 'en' === $locale;
-
-    if ( ! $is_en && ! empty( $module['manual_url_es'] ) ) {
-        $module['manual_url'] = $module['manual_url_es'];
-    }
-
-    if ( $is_en ) {
-        $module = array_replace( $module, animatek_vcv_module_en_copy( $module_slug ) );
-        $module['slug'] = rtrim( $module['slug'], '/' ) . '-eng/';
-        if ( 'unit-d' === $module_slug ) {
-            $module['manual_url'] = 'https://github.com/animatek/UZZ-VCV-RACK/blob/main/Manuals/UNIT-D_Manual_EN.md';
-        }
-    }
-
-    $ui = $is_en ? [
-        'library_cta' => 'Add from VCV Library',
-        'manual_cta' => 'Manual / docs',
-        'quick_manual' => 'Quick manual',
-        'library_title' => 'VCV Library',
-        'add_to_rack' => 'Add to my Rack',
-        'source' => 'Source code',
-        'patch_points' => 'Patch points',
-        'inputs' => 'Inputs',
-        'outputs' => 'Outputs',
-        'no_inputs' => 'No inputs: output, control or visual utility module.',
-        'no_outputs' => 'No outputs: used as a blank panel.',
-        'more_modules' => 'More Animatek modules',
-        'language_label' => 'ES',
-        'language_url' => home_url( '/' . $module_slug . '/' ),
-    ] : [
-        'library_cta' => 'Añadir desde VCV Library',
-        'manual_cta' => 'Manual / docs',
-        'quick_manual' => 'Manual rápido',
-        'library_title' => 'VCV Library',
-        'add_to_rack' => 'Añadir a mi Rack',
-        'source' => 'Código fuente',
-        'patch_points' => 'Patch points',
-        'inputs' => 'Entradas',
-        'outputs' => 'Salidas',
-        'no_inputs' => 'Sin entradas: módulo de salida, control o utilidad visual.',
-        'no_outputs' => 'Sin salidas: se usa como panel blank.',
-        'more_modules' => 'Más módulos Animatek',
-        'language_label' => 'EN',
-        'language_url' => home_url( '/' . $module_slug . '-eng/' ),
-    ];
-    ?>
-    <main id="primary" class="bg-slate-200 text-slate-900">
-        <section class="relative overflow-hidden px-6 sm:px-10 py-16 bg-gradient-to-br from-slate-50 via-white to-slate-100 text-slate-900 mb-[6.25rem]">
-            <div class="absolute inset-0 pointer-events-none">
-                <div class="absolute -left-24 -top-16 h-72 w-72 bg-primary/15 blur-3xl rounded-full"></div>
-                <div class="absolute right-10 top-10 h-64 w-64 bg-cyan-300/20 blur-3xl rounded-full"></div>
-                <div class="absolute -right-20 bottom-0 h-72 w-72 bg-indigo-300/20 blur-3xl"></div>
-            </div>
-
-            <div class="max-w-7xl mx-auto space-y-6 relative z-10">
-                <div class="flex flex-wrap items-center gap-3">
-                    <?php animatek_vcv_modules_nav( $is_en ? $module_slug . '-eng' : $module_slug, $locale ); ?>
-                    <a href="<?php echo esc_url( $ui['language_url'] ); ?>" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-slate-200 rounded-full text-xs font-semibold text-slate-700 hover:border-primary hover:text-primary transition shadow-sm">
-                        <span><?php echo esc_html( $ui['language_label'] ); ?></span>
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <circle cx="12" cy="12" r="9" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M3 12h18" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M12 3c2.5 3.5 2.5 14 0 18" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M7 5c1.5 2 1.5 12 0 14" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M17 5c-1.5 2-1.5 12 0 14" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                    </a>
-                </div>
-
-                <div class="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] items-center">
-                    <div class="space-y-5">
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold tracking-widest uppercase">
-                            <?php echo esc_html( $module['badge'] ); ?>
-                        </div>
-                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight text-slate-900">
-                            <?php echo esc_html( $module['title'] ); ?>
-                        </h1>
-                        <p class="text-xl text-primary font-bold"><?php echo esc_html( $module['subtitle'] ); ?></p>
-                        <p class="text-lg sm:text-xl text-slate-700 leading-relaxed max-w-2xl">
-                            <?php echo esc_html( $module['intro'] ); ?>
-                        </p>
-                        <div class="flex flex-wrap gap-3 pt-2">
-                            <a href="<?php echo esc_url( $module['library_url'] ); ?>" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center rounded-xl bg-primary px-5 py-3 text-sm font-bold text-white shadow-md shadow-primary/20 transition hover:-translate-y-0.5 hover:bg-primary/90">
-                                <?php echo esc_html( $ui['library_cta'] ); ?>
-                            </a>
-                            <a href="<?php echo esc_url( $module['manual_url'] ); ?>" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-bold text-slate-800 transition hover:-translate-y-0.5 hover:border-primary hover:text-primary">
-                                <?php echo esc_html( $ui['manual_cta'] ); ?>
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="relative">
-                        <div class="absolute inset-0 rounded-3xl bg-white/60 blur-3xl"></div>
-                        <div class="relative rounded-3xl border border-slate-200 shadow-2xl bg-slate-900 px-2 py-2">
-                            <div class="absolute inset-0 bg-gradient-to-r from-primary/20 to-cyan-500/20 blur-3xl opacity-40"></div>
-                            <img src="<?php echo esc_url( $module['image'] ); ?>" alt="<?php echo esc_attr( $module['alt'] ); ?>" class="w-full aspect-video object-contain relative z-10 rounded-3xl bg-slate-950">
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="max-w-7xl mx-auto px-6 pb-20">
-            <div class="grid lg:grid-cols-[1.4fr_0.9fr] gap-8 items-start">
-                <div class="space-y-10">
-                    <div class="space-y-4 text-slate-700 leading-relaxed">
-                        <?php foreach ( $module['lead'] as $paragraph ) : ?>
-                            <p class="text-base"><?php echo esc_html( $paragraph ); ?></p>
-                        <?php endforeach; ?>
-                    </div>
-
-                    <div>
-                        <h2 class="text-2xl font-extrabold text-slate-900 mb-6 border-b border-slate-200 pb-2"><?php echo esc_html( $module['features_title'] ); ?></h2>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <?php foreach ( $module['features'] as $feature ) : ?>
-                                <div class="flex gap-3 items-start p-4 bg-white rounded-xl border border-slate-100 shadow-sm">
-                                    <div class="p-2 bg-blue-50 text-primary rounded-lg shrink-0">
-                                        <i data-lucide="circle-dot" class="w-5 h-5"></i>
-                                    </div>
-                                    <div>
-                                        <h3 class="font-bold text-sm text-slate-800 mb-1"><?php echo esc_html( $feature[0] ); ?></h3>
-                                        <p class="text-xs text-slate-600"><?php echo esc_html( $feature[1] ); ?></p>
-                                    </div>
-                                </div>
-                            <?php endforeach; ?>
-                        </div>
-                    </div>
-
-                    <div class="bg-white rounded-2xl p-8 border border-slate-200 shadow-sm">
-                        <h2 class="text-2xl font-extrabold text-slate-900 mb-6"><?php echo esc_html( $ui['quick_manual'] ); ?></h2>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            <?php foreach ( $module['manual_sections'] as $section ) : ?>
-                                <div>
-                                    <h3 class="font-bold text-slate-900 mb-1"><?php echo esc_html( $section[0] ); ?></h3>
-                                    <p class="text-sm text-slate-600 leading-relaxed"><?php echo esc_html( $section[1] ); ?></p>
-                                </div>
-                            <?php endforeach; ?>
-                        </div>
-                    </div>
-                </div>
-
-                <aside class="space-y-8">
-                    <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-lg">
-                        <div class="mb-6 text-center">
-                            <img src="https://animatek.net/wp-content/uploads/2025/11/logovcv.webp" alt="Logo VCV" class="w-12 h-12 mx-auto mb-2 opacity-80 object-contain">
-                            <h4 class="text-lg font-bold text-slate-900"><?php echo esc_html( $ui['library_title'] ); ?></h4>
-                            <p class="text-xs text-slate-500 mt-1"><?php echo esc_html( $module['badge'] ); ?></p>
-                        </div>
-                        <a href="<?php echo esc_url( $module['library_url'] ); ?>" target="_blank" rel="noopener noreferrer" class="flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-5 py-4 text-center font-bold text-white shadow-md shadow-primary/20 transition hover:-translate-y-1 hover:bg-primary/90">
-                            <i data-lucide="download-cloud" class="w-5 h-5"></i>
-                            <?php echo esc_html( $ui['add_to_rack'] ); ?>
-                        </a>
-                        <a href="<?php echo esc_url( $module['source_url'] ); ?>" target="_blank" rel="noopener noreferrer" class="mt-3 block w-full text-center border border-slate-200 bg-slate-50 hover:border-primary hover:text-primary text-slate-700 font-bold py-3 px-4 rounded-xl transition">
-                            <?php echo esc_html( $ui['source'] ); ?>
-                        </a>
-                    </div>
-
-                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-                        <h4 class="font-bold text-slate-900 mb-4"><?php echo esc_html( $ui['patch_points'] ); ?></h4>
-                        <div class="space-y-5">
-                            <div>
-                                <h5 class="text-xs font-bold uppercase tracking-widest text-slate-500 mb-2"><?php echo esc_html( $ui['inputs'] ); ?></h5>
-                                <?php if ( $module['inputs'] ) : ?>
-                                    <ul class="flex flex-wrap gap-2">
-                                        <?php foreach ( $module['inputs'] as $input ) : ?>
-                                            <li class="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-700"><?php echo esc_html( $input ); ?></li>
-                                        <?php endforeach; ?>
-                                    </ul>
-                                <?php else : ?>
-                                    <p class="text-sm text-slate-500"><?php echo esc_html( $ui['no_inputs'] ); ?></p>
-                                <?php endif; ?>
-                            </div>
-                            <div>
-                                <h5 class="text-xs font-bold uppercase tracking-widest text-slate-500 mb-2"><?php echo esc_html( $ui['outputs'] ); ?></h5>
-                                <?php if ( $module['outputs'] ) : ?>
-                                    <ul class="flex flex-wrap gap-2">
-                                        <?php foreach ( $module['outputs'] as $output ) : ?>
-                                            <li class="rounded-full bg-primary/10 px-3 py-1 text-xs font-bold text-primary"><?php echo esc_html( $output ); ?></li>
-                                        <?php endforeach; ?>
-                                    </ul>
-                                <?php else : ?>
-                                    <p class="text-sm text-slate-500"><?php echo esc_html( $ui['no_outputs'] ); ?></p>
-                                <?php endif; ?>
-                            </div>
-                        </div>
-                    </div>
-
-                    <?php if ( ! empty( $module['video_url'] ) ) : ?>
-                        <div class="bg-white p-1 rounded-2xl border border-slate-200 shadow-sm">
-                            <div class="rounded-xl overflow-hidden">
-                                <iframe width="100%" height="200" src="<?php echo esc_url( $module['video_url'] ); ?>" title="<?php echo esc_attr( $module['video_title'] ); ?>" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" loading="lazy" allowfullscreen></iframe>
-                            </div>
-                            <div class="p-4">
-                                <div class="flex items-start gap-3">
-                                    <div class="bg-red-50 p-2 rounded-full text-red-600"><i data-lucide="youtube" class="w-4 h-4"></i></div>
-                                    <div>
-                                        <p class="text-sm text-slate-800 font-medium italic mb-1 font-sans">&ldquo;<?php echo esc_html( $module['video_quote'] ); ?>&rdquo;</p>
-                                        <p class="text-xs text-slate-500 font-sans"><?php echo esc_html( $module['video_date'] ); ?></p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    <?php endif; ?>
-
-                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-                        <h4 class="font-bold text-slate-900 mb-4"><?php echo esc_html( $ui['more_modules'] ); ?></h4>
-                        <div class="grid gap-2">
-                            <?php foreach ( animatek_vcv_modules_data() as $slug => $item ) : ?>
-                                <?php if ( $slug === $module_slug || 'multi' === $slug ) { continue; } ?>
-                                <a href="<?php echo esc_url( animatek_vcv_module_url( $item, $is_en ) ); ?>" class="flex items-center justify-between rounded-xl border border-slate-100 bg-slate-50 px-3 py-2 text-sm font-bold text-slate-700 transition hover:border-primary hover:text-primary">
-                                    <?php echo esc_html( $item['title'] ); ?>
-                                    <span class="text-xs text-slate-400">v<?php echo esc_html( preg_replace( '/^.*?(\d+\.\d+\.\d+).*$/', '$1', $item['badge'] ) ); ?></span>
-                                </a>
-                            <?php endforeach; ?>
-                        </div>
-                    </div>
-                </aside>
-            </div>
-        </section>
-    </main>
-    <?php
+    animatek_vcv_ficha_render( $module_slug, $locale );
 }

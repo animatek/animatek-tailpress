@@ -404,8 +404,9 @@ function animatek_render_virtual_vcv_module_pages(): void {
         'blank3-eng' => 'blank-3|en',
     ];
     $request_path = animatek_current_request_path();
+    $category     = animatek_vcv_category_route( $request_path );
 
-    if ( ! isset( $modules[ $request_path ] ) ) {
+    if ( ! isset( $modules[ $request_path ] ) && ! $category ) {
         return;
     }
 
@@ -418,10 +419,43 @@ function animatek_render_virtual_vcv_module_pages(): void {
     status_header( 200 );
     get_header();
     require_once get_theme_file_path( 'inc/animatek-vcv-module-template.php' );
-    $module_parts = explode( '|', $modules[ $request_path ] );
-    animatek_vcv_module_render( $module_parts[0], $module_parts[1] ?? 'es' );
+    if ( $category ) {
+        if ( '' === $category[0] ) {
+            animatek_vcv_category_render( $category[1] );
+        } else {
+            animatek_vcv_ficha_render( $category[0], $category[1] );
+        }
+    } else {
+        $module_parts = explode( '|', $modules[ $request_path ] );
+        animatek_vcv_module_render( $module_parts[0], $module_parts[1] ?? 'es' );
+    }
     get_footer();
     exit;
+}
+
+/**
+ * /software/vcv-rack/ (la categoría) y /software/vcv-rack/<módulo>/ (su ficha), con sus
+ * -eng bajo /software-eng/. Devuelve [módulo o '', idioma], o null si la ruta no es de aquí
+ * o el módulo no tiene ficha en el catálogo (los que tienen página propia van a ella).
+ */
+function animatek_vcv_category_route( string $request_path ): ?array {
+    if ( ! preg_match( '#^(software|software-eng)/vcv-rack(?:/([a-z0-9-]+))?$#', $request_path, $m ) ) {
+        return null;
+    }
+
+    $locale = 'software-eng' === $m[1] ? 'en' : 'es';
+    $key    = $m[2] ?? '';
+
+    if ( '' === $key ) {
+        return [ '', $locale ];
+    }
+
+    if ( ! function_exists( 'animatek_vcv_modules_data' ) ) {
+        require_once get_theme_file_path( 'inc/animatek-vcv-module-template.php' );
+    }
+    $modules = animatek_vcv_modules_data();
+
+    return ( ( $modules[ $key ]['catalog'] ?? '' ) === $key ) ? [ $key, $locale ] : null;
 }
 add_action( 'template_redirect', 'animatek_render_virtual_vcv_module_pages', 1 );
 
@@ -818,6 +852,37 @@ function animatek_software_seo_context(): ?array {
         'blank3-eng'                          => [ 'blank-3', 'en' ],
     ];
 
+    $category_route = animatek_vcv_category_route( $request_path );
+
+    if ( $category_route && '' === $category_route[0] ) {
+        if ( ! function_exists( 'animatek_vcv_modules_data' ) ) {
+            require_once get_theme_file_path( 'inc/animatek-vcv-module-template.php' );
+        }
+        $is_en      = 'en' === $category_route[1];
+        $es_url     = animatek_vcv_category_url( false );
+        $en_url     = animatek_vcv_category_url( true );
+        $count      = count( animatek_vcv_catalog() );
+        $contexts[ $request_path ] = [
+            'title'       => $is_en ? sprintf( '%d free VCV Rack modules', $count ) : sprintf( '%d módulos gratis para VCV Rack', $count ),
+            'description' => $is_en
+                ? 'Sequencers, an acid voice, envelopes, filters and MIDI to CV by Animatek, free and open source in the VCV Library.'
+                : 'Secuenciadores, una voz acid, envolventes, filtros y MIDI a CV de Animatek, gratis y open source en la VCV Library.',
+            'canonical'   => $is_en ? $en_url : $es_url,
+            'locale'      => $is_en ? 'en_US' : 'es_ES',
+            'lang'        => $category_route[1],
+            'image'       => get_theme_file_uri( 'images/vcv/rack/Eclipse.webp' ),
+            'type'        => 'website',
+            'alternates'  => [
+                'es'        => $es_url,
+                'en'        => $en_url,
+                'x-default' => $es_url,
+            ],
+            'schema_type' => 'CollectionPage',
+        ];
+    } elseif ( $category_route ) {
+        $module_routes[ $request_path ] = $category_route;
+    }
+
     if ( isset( $module_routes[ $request_path ] ) ) {
         if ( ! function_exists( 'animatek_vcv_modules_data' ) ) {
             require_once get_theme_file_path( 'inc/animatek-vcv-module-template.php' );
@@ -832,9 +897,8 @@ function animatek_software_seo_context(): ?array {
                 $module = array_replace( $module, animatek_vcv_module_en_copy( $module_slug ) );
             }
 
-            $base_path = 'uzz-vcv' === $module_slug ? 'ultimate-ztep-zequencer-vcvrack' : trim( $modules[ $module_slug ]['slug'], '/' );
-            $es_url    = home_url( '/' . $base_path . '/' );
-            $en_url    = home_url( '/' . $base_path . '-eng/' );
+            $es_url    = animatek_vcv_module_url( $modules[ $module_slug ], false );
+            $en_url    = animatek_vcv_module_url( $modules[ $module_slug ], true );
             $url       = 'en' === $lang ? $en_url : $es_url;
             $title     = sprintf( '%s - %s para VCV Rack', $module['title'], $module['subtitle'] );
 
@@ -843,6 +907,10 @@ function animatek_software_seo_context(): ?array {
             }
 
             $contexts[ $request_path ] = [
+                'breadcrumb_parent' => empty( $modules[ $module_slug ]['catalog'] ) ? null : [
+                    'name' => 'VCV Rack',
+                    'item' => animatek_vcv_category_url( 'en' === $lang ),
+                ],
                 'title'       => $title,
                 'description' => animatek_software_seo_trim_description( $module['intro'] ),
                 'canonical'   => $url,
@@ -1241,6 +1309,23 @@ function animatek_render_software_seo_head(): void {
 }
 add_action( 'wp_head', 'animatek_render_software_seo_head', 2 );
 
+/** La categoría VCV Rack y las fichas del catálogo, en los dos idiomas. */
+function animatek_vcv_sitemap_urls(): array {
+    if ( ! function_exists( 'animatek_vcv_modules_data' ) ) {
+        require_once get_theme_file_path( 'inc/animatek-vcv-module-template.php' );
+    }
+
+    $urls = [ animatek_vcv_category_url( false ), animatek_vcv_category_url( true ) ];
+    foreach ( animatek_vcv_modules_data() as $module ) {
+        if ( ! empty( $module['catalog'] ) ) {
+            $urls[] = animatek_vcv_module_url( $module, false );
+            $urls[] = animatek_vcv_module_url( $module, true );
+        }
+    }
+
+    return $urls;
+}
+
 function animatek_software_sitemap_urls(): array {
     return [
         home_url( '/software/' ),
@@ -1263,6 +1348,7 @@ function animatek_software_sitemap_urls(): array {
         home_url( '/apc40-ctrl-eng/' ),
         home_url( '/blank-3/' ),
         home_url( '/blank-3-eng/' ),
+        ...animatek_vcv_sitemap_urls(),
         home_url( '/fm1/' ),
         home_url( '/fm1-eng/' ),
         home_url( '/atek303-fm1/' ),

@@ -448,7 +448,7 @@ function animatek_atek303_fm1_render( string $lang = 'es' ): void {
         require_once get_theme_file_path( 'inc/animatek-vcv-module-template.php' );
     }
     $modules = animatek_vcv_modules_data();
-    $vcv_url = isset( $modules['atek303'] ) ? animatek_vcv_module_url( $modules['atek303'], 'en' === $lang ) : home_url( 'en' === $lang ? '/software-eng/#vcv-rack' : '/software/#vcv-rack' );
+    $vcv_url = isset( $modules['atek303'] ) ? animatek_vcv_module_url( $modules['atek303'], 'en' === $lang ) : animatek_vcv_category_url( 'en' === $lang );
     $img = static function ( string $name ): string {
         return get_theme_file_uri( 'images/atek303-fm1-' . $name . '.png' );
     };
