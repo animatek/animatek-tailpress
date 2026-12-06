@@ -59,27 +59,3 @@ jobs:
           files: ${{ github.event.repository.name }}-${{ github.ref_name }}.zip
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      # Instala la release en animatek.net nada mas publicarla, por la gestion remota de
-      # Git Updater (Ajustes -> Git Updater -> Remote Management). `override` hace falta
-      # para instalar por tag; sin el, Git Updater lo rechaza con un 418.
-      - name: Install on animatek.net
-        if: startsWith(github.ref, 'refs/tags/')
-        env:
-          GIT_UPDATER_KEY: ${{ secrets.GIT_UPDATER_KEY }}
-        run: |
-          curl -sS --fail-with-body --max-time 300 \
-            "https://animatek.net/wp-json/git-updater/v1/update/?key=${GIT_UPDATER_KEY}&theme=animatek-tailpress&tag=${{ github.ref_name }}&override=1" \
-            | grep -q '"success":true'
-
-      # Vacia la cache de Cloudflare (APO guarda su propia copia del HTML). El token solo
-      # tiene el permiso Zone -> Cache Purge sobre animatek.net.
-      - name: Purge Cloudflare
-        if: startsWith(github.ref, 'refs/tags/')
-        env:
-          CF_TOKEN: ${{ secrets.CLOUDFLARE_PURGE_TOKEN }}
-          CF_ZONE: ${{ secrets.CLOUDFLARE_ZONE_ID }}
-        run: |
-          curl -sS --fail-with-body -X POST "https://api.cloudflare.com/client/v4/zones/${CF_ZONE}/purge_cache" \
-            -H "Authorization: Bearer ${CF_TOKEN}" -H "Content-Type: application/json" \
-            --data '{"purge_everything":true}' | grep -q '"success":true'

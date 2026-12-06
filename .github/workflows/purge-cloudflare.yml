@@ -1,0 +1,25 @@
+name: Purge Cloudflare
+
+# Vacia la cache de Cloudflare (APO guarda su propia copia del HTML). Se lanza a mano despues de
+# actualizar el tema en WordPress: Actions -> Purge Cloudflare -> Run workflow, o
+# `gh workflow run purge-cloudflare.yml`. El token solo tiene Zone -> Cache Purge sobre animatek.net.
+#
+# Antes iba dentro de release.yml, junto a un paso que instalaba el tema por la gestion remota de
+# Git Updater. El 2026-12-06 ese paso instalo la v5.13.0 sin vendor/ ni dist/ y tumbo la web entera
+# (error critico); se quito hasta saber por que.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  purge:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Purge Cloudflare
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_PURGE_TOKEN }}
+          CF_ZONE: ${{ secrets.CLOUDFLARE_ZONE_ID }}
+        run: |
+          curl -sS --fail-with-body -X POST "https://api.cloudflare.com/client/v4/zones/${CF_ZONE}/purge_cache" \
+            -H "Authorization: Bearer ${CF_TOKEN}" -H "Content-Type: application/json" \
+            --data '{"purge_everything":true}' | grep -q '"success":true'

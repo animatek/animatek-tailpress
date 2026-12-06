@@ -87,16 +87,21 @@ antes de empaquetar:
 # 2. commit y push a main
 git tag vX.Y.Z && git push origin vX.Y.Z
 gh release create vX.Y.Z --title "vX.Y.Z" --notes "…"
-# 3. esperar al workflow: su ultimo paso instala el tema en animatek.net (desde el 2026-12-06)
-# 4. (solo si ese paso falla) WordPress -> Actualizaciones -> Comprobar de nuevo -> Actualizar
-# 5. (automatico) el workflow purga Cloudflare despues de instalar
+# 3. esperar al workflow
+# 4. WordPress -> Escritorio -> Actualizaciones -> Comprobar de nuevo -> Actualizar
+#    (LiteSpeed se purga sola: «Purge All On Upgrade» está activado)
+# 5. gh workflow run purge-cloudflare.yml   (purga Cloudflare entera)
 ```
 
-**La instalación es automática desde el 2026-12-06.** El último paso de `release.yml` llama a la
-gestión remota de Git Updater (`/wp-json/git-updater/v1/update/?key=…&theme=animatek-tailpress&tag=vX.Y.Z&override=1`)
-con la clave del secreto `GIT_UPDATER_KEY` (Ajustes → Git Updater → Remote Management). Sin `override` responde 418.
-Si el paso falla, la release sigue publicada y se actualiza a mano como antes. Después purga
-Cloudflare entero con `CLOUDFLARE_PURGE_TOKEN` y `CLOUDFLARE_ZONE_ID` (token con solo Zone → Cache Purge).
+**No instalar por la gestión remota de Git Updater.** El 2026-12-06 se probó como último paso de
+`release.yml` (`/wp-json/git-updater/v1/update/?…&tag=…&override=1`): con la v5.12.0 funcionó, pero la v5.13.0 se
+instaló **sin `vendor/` ni `dist/`** y la web entera dio «error crítico» (también el login y la API) hasta subir el
+zip a mano en Apariencia → Temas → Subir tema → Reemplazar. Hipótesis sin confirmar: Git Updater bajó el zip del
+código de GitHub y no el de la release, porque se le llamó segundos después de publicarla. El secreto
+`GIT_UPDATER_KEY` sigue en el repo por si se retoma, pero **antes hay que probarlo en local**.
+
+Tras actualizar, LiteSpeed genera sus CSS/JS combinados al vuelo: durante unos segundos el HTML puede pedir
+`wp-content/litespeed/css/<hash>.css` que aún dan 404 y la página sale sin estilos. Se arregla solo al pedirla otra vez.
 
 **Cloudflare guarda su propia copia del HTML** (APO, `cf-cache-status: HIT`). Purgar solo
 LiteSpeed no basta: el 2026-10-01 `/software/` llevaba **16 días** (`age: 1370581`) sirviendo
