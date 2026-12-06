@@ -2,6 +2,21 @@
 
 All notable changes to TailPress will be documented in this file.
 
+## [5.12.0] - 2026-12-06
+
+### Cambiado — Claude
+- **UZZ para Live con el estilo de la ficha** (`/ultimate-ztep-zequencer/` y `-eng`): ruta Software › Ableton Live › UZZ,
+  compra a 10 € arriba y en una banda final con el precio, SoundCloud en «Así suena» (en azul de Animatek), los mismos
+  textos. Fuera `animatek_ztep_cabecera`, ya sin uso.
+- **NME más ligera**: letra mayor y casi sin cajas; las novedades de la 0.29 enteras y las cinco listas de funciones
+  plegadas en «Todo lo que hace» (`<details>`). Mismos textos, compra, manual, Patreon, GitHub y lista del G1.
+- **G1-Emu más ligera**: misma estructura; vídeo junto a «Así suena», cuatro pasos numerados, comunidad y proyecto
+  independiente al final. El aviso de la ROM, sin cambiar.
+- **ATEK303 para FM-1**: cabecera nueva con la ruta Software › M-VAVE FM-1 › ATEK303, y captura nueva del editor web
+  con la interfaz actual (`images/atek303-fm1-web.{png,webp}`, también en `/fm1/`).
+- Estilos comunes de página de producto en `animatek_software_styles()` y ayudas `animatek_software_top()`,
+  `animatek_software_list()`.
+
 ## [5.11.1] - 2026-12-06
 
 ### Cambiado — Claude
