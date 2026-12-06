@@ -59,3 +59,15 @@ jobs:
           files: ${{ github.event.repository.name }}-${{ github.ref_name }}.zip
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # Instala la release en animatek.net nada mas publicarla, por la gestion remota de
+      # Git Updater (Ajustes -> Git Updater -> Remote Management). `override` hace falta
+      # para instalar por tag; sin el, Git Updater lo rechaza con un 418.
+      - name: Install on animatek.net
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GIT_UPDATER_KEY: ${{ secrets.GIT_UPDATER_KEY }}
+        run: |
+          curl -sS --fail-with-body --max-time 300 \
+            "https://animatek.net/wp-json/git-updater/v1/update/?key=${GIT_UPDATER_KEY}&theme=animatek-tailpress&tag=${{ github.ref_name }}&override=1" \
+            | grep -q '"success":true'
