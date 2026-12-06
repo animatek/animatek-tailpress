@@ -9,6 +9,8 @@
 // Sin sticky a propósito: el header ya lo es, y dos barras pegadas se pisan y
 // comen demasiada pantalla en móvil.
 //
+// El texto lleva a /labs/, las tres puertas (desde el 2026-12-06).
+//
 // En los propios Labs sale igual, pero contextual: solo se anuncia el otro
 // (en el VCV Lab salen los otros dos, y así con cada uno).
 $is_vcv_lab    = is_page( 'vcvrack-lab' );
@@ -49,9 +51,9 @@ if ( $bf_activo ) : ?>
                 <path d="M7 15h10"/>
             </svg>
             <?php if ( $in_lab ) : ?>
-                <span><strong>Sigue aprendiendo gratis:</strong> conoce los otros Labs</span>
+                <a href="<?php echo esc_url( home_url( '/labs/' ) ); ?>" class="hover:text-primary hover:underline underline-offset-2"><strong>Sigue aprendiendo gratis:</strong> conoce los otros Labs</a>
             <?php else : ?>
-                <span><strong>Labs gratis:</strong> guías completas para empezar de cero</span>
+                <a href="<?php echo esc_url( home_url( '/labs/' ) ); ?>" class="hover:text-primary hover:underline underline-offset-2"><strong>Labs gratis:</strong> guías completas para empezar de cero</a>
             <?php endif; ?>
         </p>
         <span class="flex flex-wrap items-center justify-center gap-2">

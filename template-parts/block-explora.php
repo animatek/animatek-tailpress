@@ -17,7 +17,7 @@ require_once get_theme_file_path( 'inc/animatek-cursos.php' );
         </div>
 
         <!-- Labs: guías gratuitas desbloqueables -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
 
             <a href="<?php echo esc_url( home_url( '/vcvrack-lab/' ) ); ?>" class="group relative flex flex-col items-start p-6 bg-white rounded-2xl border-2 border-[#2C7FFF]/30 shadow-sm hover:shadow-xl hover:shadow-[#2C7FFF]/20 hover:border-[#2C7FFF] transition-all duration-300 hover:-translate-y-1 h-full">
                 <div class="flex items-center gap-3 mb-4">
@@ -57,6 +57,25 @@ require_once get_theme_file_path( 'inc/animatek-cursos.php' );
                     Bitwig Starter Pack: empieza de cero con The Grid, la ventana principal y los módulos básicos.
                 </p>
                 <span class="mt-3 text-sm font-bold text-amber-600">Entrar al Lab &rarr;</span>
+            </a>
+
+            <a href="<?php echo esc_url( home_url( '/fm1-lab/' ) ); ?>" class="group relative flex flex-col items-start p-6 bg-white rounded-2xl border-2 border-[#10B981]/30 shadow-sm hover:shadow-xl hover:shadow-[#10B981]/20 hover:border-[#10B981] transition-all duration-300 hover:-translate-y-1 h-full">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="bg-emerald-50 p-4 rounded-xl group-hover:bg-emerald-100 group-hover:scale-110 transition-all duration-300 text-emerald-600">
+                        <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M10 2v6.5L4.5 18A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-3L14 8.5V2"/>
+                            <path d="M8.5 2h7"/>
+                            <path d="M7 15h10"/>
+                        </svg>
+                    </div>
+                    <span class="rounded-full bg-green-100 px-3 py-1 text-xs font-bold uppercase tracking-widest text-green-700">Gratis</span>
+                </div>
+                <h3 class="text-lg font-bold text-gray-900 mb-2 group-hover:text-[#10B981] transition-colors">
+                    FM-1 Lab
+                </h3>
+                <p class="text-sm text-gray-600 mt-auto leading-relaxed">
+                    Starter Pack v1.0: cambiar de firmware del M-VAVE FM-1 sin miedo, los que merecen la pena y cómo rescatarlo.</p>
+                <span class="mt-3 text-sm font-bold text-[#10B981]">Entrar al Lab &rarr;</span>
             </a>
 
         </div>

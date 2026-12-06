@@ -171,6 +171,7 @@ function animatek_fm1_render_hub( string $lang = 'es' ): void {
                             [ 'icon' => 'code', 'color' => '#9CA3AF', 'url' => animatek_fm1_repo_url(), 'label' => animatek_fm1_t( $lang, 'Código', 'Code' ), 'external' => true ],
                         ] ); ?>
                     </div>
+                    <p class="text-sm font-semibold"><a href="<?php echo esc_url( home_url( '/fm1-lab/' ) ); ?>" class="text-primary underline-offset-2 hover:underline"><?php echo esc_html( animatek_fm1_t( $lang, '¿Primera vez cambiando de firmware? Empieza por el FM-1 Lab →', 'First time flashing a firmware? Start with the FM-1 Lab (in Spanish) →' ) ); ?></a></p>
                 </div>
                 <?php animatek_fm1_render_web_shot( $lang ); ?>
             </div>
@@ -483,7 +484,7 @@ function animatek_atek303_fm1_render( string $lang = 'es' ): void {
                         <p class="intro"><?php echo esc_html( $c['lead'] ); ?></p>
                         <?php animatek_fm1_icon_links( $icon_links ); ?>
                         <p class="sw-nota">
-                            <a href="#manual"><?php echo esc_html( $c['more'][0] ); ?></a> · <a href="<?php echo esc_url( $vcv_url ); ?>"><?php echo esc_html( $c['more'][1] ); ?></a>
+                            <a href="#manual"><?php echo esc_html( $c['more'][0] ); ?></a> · <a href="<?php echo esc_url( $vcv_url ); ?>"><?php echo esc_html( $c['more'][1] ); ?></a> · <a href="<?php echo esc_url( home_url( '/fm1-lab/' ) ); ?>"><?php echo esc_html( animatek_fm1_t( $lang, 'FM-1 Lab: cambiar de firmware sin miedo', 'FM-1 Lab: flashing without fear (in Spanish)' ) ); ?></a>
                         </p>
                     </div>
                     <?php animatek_fm1_render_web_shot( $lang ); ?>

@@ -685,6 +685,19 @@ function animatek_software_styles(): void {
     .atk-sw .sw-audio iframe{width:100%;height:300px;border:0;border-radius:16px}
     .atk-sw .sw-marca{font-size:14px;color:var(--sw-dim);max-width:820px;margin:30px 0 0}
 
+    /* Labs */
+    .atk-sw .sw-puertas.tres{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .atk-sw .sw-puertas.tres .sw-pu{min-height:380px}
+    .atk-sw .sw-puertas.tres .sw-pu .sw-mods{inset:22px 22px 168px}
+    .atk-sw .sw-puertas.baja .sw-pu{min-height:350px}
+    .atk-sw .sw-puertas.baja .sw-pu .sw-mods{inset:20px 20px 160px}
+    .atk-sw .sw-pu h3{font-size:26px;margin:6px 0 6px;color:#fff}
+    .atk-sw ol.sw-pasos.tres{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .atk-sw.sw-labs-home{padding:56px 0 64px;border-bottom:1px solid var(--sw-line)}
+    .atk-sw .sw-labs-cab{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:24px}
+    .atk-sw .sw-labs-cab h2{font-size:clamp(30px,4vw,40px);margin:4px 0 6px}
+    .atk-sw .sw-labs-cab p{margin:0;color:var(--sw-soft);font-size:18px}
+
     @media (max-width:1000px){
         .atk-sw .sw-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
         .atk-sw .sw-cg,.atk-sw .sw-ult .sw-g{grid-template-columns:minmax(0,1fr)}
@@ -692,7 +705,7 @@ function animatek_software_styles(): void {
         .atk-sw .sw-foto img{height:380px}
     }
     @media (max-width:700px){
-        .atk-sw .sw-puertas,.atk-sw .sw-io,.atk-sw .sw-dos,.atk-sw ol.sw-pasos,.atk-sw .sw-acord ul{grid-template-columns:minmax(0,1fr)}
+        .atk-sw .sw-puertas,.atk-sw .sw-puertas.tres,.atk-sw .sw-io,.atk-sw .sw-dos,.atk-sw ol.sw-pasos,.atk-sw ol.sw-pasos.tres,.atk-sw .sw-acord ul{grid-template-columns:minmax(0,1fr)}
         .atk-sw .sw-pu{min-height:300px}
     }
     @media (max-width:560px){
@@ -985,6 +998,11 @@ function animatek_vcv_ficha_render( string $key, string $locale = 'es' ): void {
                 </section>
             <?php endif; ?>
 
+            <section class="sw-bloque">
+                <p class="sw-texto" style="margin:0"><?php echo esc_html( $t( '¿Empiezas con VCV Rack? El VCV Rack Lab es una guía gratis, de la primera conexión a patches complejos.', 'New to VCV Rack? The VCV Rack Lab is a free guide (in Spanish), from the first cable to complex patches.' ) ); ?>
+                    <a style="color:var(--sw-sky);font-weight:700" href="<?php echo esc_url( home_url( '/vcvrack-lab/' ) ); ?>"><?php echo esc_html( $t( 'Entrar al Lab →', 'Open the Lab →' ) ); ?></a></p>
+            </section>
+
             <?php if ( $siblings ) : ?>
                 <section class="sw-bloque sw-fin">
                     <h2><?php echo esc_html( sprintf( $t( 'Más en %s', 'More in %s' ), $fam_name ) ); ?></h2>
@@ -1015,7 +1033,9 @@ function animatek_software_top( array $trail, string $other_url, bool $is_en ): 
                 <?php echo $n > 0 ? ' › ' : ''; ?><?php if ( $url ) : ?><a href="<?php echo esc_url( $url ); ?>"><?php echo esc_html( $label ); ?></a><?php else : ?><span aria-current="page"><?php echo esc_html( $label ); ?></span><?php endif; ?>
             <?php endforeach; ?>
         </nav>
-        <a class="sw-lang" href="<?php echo esc_url( $other_url ); ?>" hreflang="<?php echo $is_en ? 'es' : 'en'; ?>"><?php echo $is_en ? 'ES' : 'EN'; ?></a>
+        <?php if ( '' !== $other_url ) : ?>
+            <a class="sw-lang" href="<?php echo esc_url( $other_url ); ?>" hreflang="<?php echo $is_en ? 'es' : 'en'; ?>"><?php echo $is_en ? 'ES' : 'EN'; ?></a>
+        <?php endif; ?>
     </div>
     <?php
 }

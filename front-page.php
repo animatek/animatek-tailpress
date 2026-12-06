@@ -81,6 +81,9 @@ get_header();
         </div>
     </section>
 
+    <!-- Empieza gratis: los Labs, justo bajo el hero (inc/animatek-labs.php) -->
+    <?php require_once get_theme_file_path( 'inc/animatek-labs.php' ); animatek_labs_home_block(); ?>
+
     <!-- Últimos artículos del blog, justo bajo el hero -->
     <?php get_template_part( 'template-parts/block-ultimos-posts' ); ?>
 

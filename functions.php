@@ -326,6 +326,27 @@ function animatek_render_virtual_fm1_eng_pages(): void {
 }
 add_action( 'template_redirect', 'animatek_render_virtual_fm1_eng_pages', 1 );
 
+/** /labs/: las tres puertas de los Labs (inc/animatek-labs.php), sin entrada en la base de datos. */
+function animatek_render_virtual_labs_page(): void {
+    if ( is_admin() || wp_doing_ajax() || 'labs' !== animatek_current_request_path() ) {
+        return;
+    }
+
+    global $wp_query;
+    if ( $wp_query instanceof WP_Query ) {
+        $wp_query->is_404  = false;
+        $wp_query->is_page = true;
+    }
+
+    status_header( 200 );
+    get_header();
+    require_once get_theme_file_path( 'inc/animatek-labs.php' );
+    animatek_labs_render();
+    get_footer();
+    exit;
+}
+add_action( 'template_redirect', 'animatek_render_virtual_labs_page', 1 );
+
 /** /atek303/words/<id>.json: los ficheros de palabras del lector de pantalla del FM-1 (fm1-reader). Cada firmware
  * del ATEK303 lleva grabada esta URL; los ficheros viven en GitHub Pages (rama gh-pages de animatek/FM1-Animatek).
  * El lector los pide desde el navegador en modo CORS, así que la redirección también lleva la cabecera. */
@@ -547,6 +568,20 @@ function animatek_software_seo_context(): ?array {
             'alternates'  => [
                 'es'        => home_url( '/sample-packs/' ),
                 'x-default' => home_url( '/sample-packs/' ),
+            ],
+            'schema_type' => 'CollectionPage',
+        ],
+        'labs' => [
+            'title'       => 'Labs gratis: VCV Rack, Bitwig y M-VAVE FM-1',
+            'description' => 'Guías completas y gratis de Animatek para empezar de cero con VCV Rack, Bitwig y el M-VAVE FM-1, con patches para descargar.',
+            'canonical'   => home_url( '/labs/' ),
+            'locale'      => 'es_ES',
+            'lang'        => 'es',
+            'image'       => get_theme_file_uri( 'images/atek303-fm1-og.png' ),
+            'type'        => 'website',
+            'alternates'  => [
+                'es'        => home_url( '/labs/' ),
+                'x-default' => home_url( '/labs/' ),
             ],
             'schema_type' => 'CollectionPage',
         ],
