@@ -98,6 +98,7 @@ $firmwares = [
 
 /* Los vídeos de la sección 10. */
 $videos = [
+    [ 'WM5n5ry_kZY', 'Compró un sinte para sus hijos y acabó creando JIANT FM', '57:11', 'Charla', 'Juan Jiant cuenta cómo un FM-1 para sus hijos acabó en JIANT, su groovebox «biosintética» para el FM-1.' ],
     [ 'tHdZthKB6Uw', 'El sintetizador de 70 € que ha vuelto loca a la industria', '22:43', 'La historia', 'Del chip de altavoz Bluetooth a más de 150 firmwares en cinco semanas, y qué significa para los sintes.' ],
     [ 'uMQZTRQruyA', 'Un mini Serum GRATIS en un sinte de 70 €', '10:16', 'SHRUB', 'Quién es Steve Duda, cómo se instala SHRUB y su editor en el navegador.' ],
     [ 'aSCG8NeZyHw', 'FM-1 con ATEK303: mi 303 portátil sincronizado en Bitwig', '1:45:52', 'Directo', 'El ATEK303 en el FM-1, sincronizado con Bitwig y tocado en directo.' ],
@@ -530,7 +531,7 @@ $videos = [
         <section id="seccion-10" class="<?php echo esc_attr( $seccion ); ?> fm1-no-print">
             <div class="<?php echo esc_attr( $caja ); ?>">
                 <?php $titulo( 10, 'play', 'Los vídeos del FM-1' ); ?>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <?php foreach ( $videos as [ $id, $tit, $dur, $tag, $desc ] ) : ?>
                         <a href="<?php echo esc_url( 'https://youtu.be/' . $id ); ?>" target="_blank" rel="noopener" class="group overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg hover:shadow-primary/10 dark:border-slate-700/50 dark:bg-slate-800/40 block">
                             <div class="relative aspect-video overflow-hidden bg-slate-200 dark:bg-slate-800">
