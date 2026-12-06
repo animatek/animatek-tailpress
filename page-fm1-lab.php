@@ -127,39 +127,22 @@ $videos = [
     }
 </style>
 
-<main id="primary" class="bg-slate-200 text-slate-900">
+<main id="primary" class="atk-lab">
 
-    <!-- Hero -->
-    <section class="animatek-hero-section relative overflow-hidden mb-24 px-6 sm:px-10 py-32 text-slate-50"
-        style="background-image: linear-gradient(135deg, rgba(15,23,42,0.93), rgba(15,23,42,0.72)), url('https://i.ytimg.com/vi/tHdZthKB6Uw/maxresdefault.jpg'); background-size: cover; background-position: center; background-repeat: no-repeat;">
-        <div class="relative max-w-7xl mx-auto grid gap-12 lg:grid-cols-[1.4fr_1fr] items-center z-10">
-            <div class="space-y-6">
-                <span class="inline-flex items-center gap-2 px-3 py-1 text-xs font-bold tracking-[0.18em] uppercase border border-white/20 rounded-full bg-white/10 text-white">
-                    FM-1 Lab
-                </span>
-                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight text-white">
-                    FM-1 Starter Pack <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-cyan-300">v1.0</span>
-                </h1>
-                <p class="text-xl text-slate-300 leading-relaxed max-w-3xl">
-                    Todo lo que necesitas para sacarle partido al M-VAVE FM-1: cambiar de firmware sin miedo,
-                    los que merecen la pena, probarlos sin tener el sinte y qué hacer si se queda bloqueado.
-                </p>
-                <ul class="flex flex-wrap gap-3 text-sm font-semibold text-slate-200">
-                    <li class="rounded-full border border-white/15 bg-white/5 px-3 py-1">12 secciones</li>
-                    <li class="rounded-full border border-white/15 bg-white/5 px-3 py-1">12 firmwares para probar en el navegador</li>
-                    <li class="rounded-full border border-white/15 bg-white/5 px-3 py-1">Guía web + PDF</li>
-                </ul>
-            </div>
-            <div class="hidden lg:block">
-                <div class="rounded-2xl overflow-hidden border border-white/15 shadow-2xl shadow-black/40">
-                    <picture>
-                        <source srcset="<?php echo esc_url( get_theme_file_uri( 'images/atek303-fm1-web.webp' ) ); ?>" type="image/webp">
-                        <img src="<?php echo esc_url( get_theme_file_uri( 'images/atek303-fm1-web.png' ) ); ?>" alt="El FM-1 en el navegador con el ATEK303 sonando" width="1280" height="816" class="w-full h-auto">
-                    </picture>
-                </div>
-            </div>
-        </div>
-    </section>
+<?php
+    require_once get_theme_file_path( 'inc/animatek-labs.php' );
+    animatek_labs_skin();
+    animatek_lab_hero( [
+        'name'      => 'FM-1 Lab',
+        'kicker'    => 'FM-1 Lab · gratis',
+        'title'     => 'FM-1 Starter Pack',
+        'version'   => 'v1.0',
+        'lead'      => 'Todo lo que necesitas para sacarle partido al M-VAVE FM-1: cambiar de firmware sin miedo, los que merecen la pena, probarlos sin tener el sinte y qué hacer si se queda bloqueado.',
+        'chips'     => [ '12 secciones', '12 firmwares para probar en el navegador', 'Guía web + PDF' ],
+        'image'     => get_theme_file_uri( 'images/atek303-fm1-web.png' ),
+        'image_alt' => 'El FM-1 en el navegador con el ATEK303 sonando',
+    ] );
+    ?>
 
     <?php
     get_template_part('template-parts/brevo-locker', null, [
