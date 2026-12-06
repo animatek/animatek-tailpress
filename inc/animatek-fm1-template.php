@@ -88,7 +88,7 @@ function animatek_fm1_render_web_shot( string $lang = 'es' ): void {
         <a href="<?php echo esc_url( animatek_atek303_fm1_links()['editor'] ); ?>" target="_blank" rel="noopener noreferrer" class="block transition hover:-translate-y-0.5">
             <picture>
                 <source srcset="<?php echo esc_url( get_theme_file_uri( 'images/atek303-fm1-web.webp' ) ); ?>" type="image/webp">
-                <img src="<?php echo esc_url( get_theme_file_uri( 'images/atek303-fm1-web.png' ) ); ?>" alt="<?php echo esc_attr( animatek_fm1_t( $lang, 'El editor web del ATEK303 sonando en el navegador: los 32 knobs en un panel, el viaje en bici en el visor y los botones del patrón', 'The ATEK303 web editor playing in the browser: the 32 knobs on one panel, the bike ride in the display and the pattern buttons' ) ); ?>" width="1208" height="752" class="w-full rounded-lg">
+                <img src="<?php echo esc_url( get_theme_file_uri( 'images/atek303-fm1-web.png' ) ); ?>" alt="<?php echo esc_attr( animatek_fm1_t( $lang, 'El editor web del ATEK303 sonando en el navegador: los 32 knobs en un panel, el visor y los botones del patrón', 'The ATEK303 web editor playing in the browser: the 32 knobs on one panel, the display and the pattern buttons' ) ); ?>" width="1208" height="752" class="w-full rounded-lg">
             </picture>
         </a>
         <figcaption class="text-xs <?php echo esc_attr( animatek_fm1_styles()['muted'] ); ?>"><?php echo esc_html( animatek_fm1_t( $lang, 'El editor web del ATEK303: el sonido, los pasos y los presets del FM-1 en la pantalla grande, y sin FM-1 suena en el navegador. Pulsa la imagen para abrirlo.', 'The ATEK303 web editor: the FM-1\'s sound, steps and presets on the big screen, and with no FM-1 it plays in the browser. Click the picture to open it.' ) ); ?></figcaption>
@@ -463,31 +463,33 @@ function animatek_atek303_fm1_render( string $lang = 'es' ): void {
     ];
     ?>
     <main id="primary" class="bg-zinc-100 text-zinc-950 dark:bg-zinc-950 dark:text-white">
-        <section class="relative overflow-hidden bg-slate-50 text-slate-900 dark:bg-zinc-900 dark:text-white">
-            <div class="pointer-events-none absolute inset-0 opacity-40 hero-grid"></div>
-            <div class="relative mx-auto max-w-7xl px-6 py-10 sm:px-10 lg:py-12">
-                <div class="grid items-center gap-8 lg:grid-cols-[1fr_minmax(0,36rem)]">
-                    <div class="space-y-5">
-                        <div class="flex items-center gap-3">
-                            <p class="<?php echo esc_attr( $s['kicker'] ); ?>"><?php echo esc_html( $c['kicker'] ); ?></p>
-                            <?php animatek_fm1_lang_switch( 'atek303-fm1', $lang ); ?>
-                        </div>
-                        <div class="space-y-3">
-                            <h1 class="text-4xl font-black leading-none sm:text-5xl lg:text-6xl">ATEK303</h1>
-                            <p class="text-xl font-semibold text-primary sm:text-2xl"><?php echo esc_html( $c['subtitle'] ); ?></p>
-                        </div>
-                        <p class="text-lg leading-relaxed text-slate-700 dark:text-zinc-300"><?php echo esc_html( $c['lead'] ); ?></p>
+        <?php animatek_software_styles(); ?>
+        <div class="atk-sw">
+            <div class="sw-wrap">
+                <?php
+                $is_en  = 'en' === $lang;
+                $suffix = $is_en ? '-eng' : '';
+                animatek_software_top(
+                    [ [ 'Software', home_url( '/software' . $suffix . '/' ) ], [ 'M-VAVE FM-1', home_url( '/fm1' . $suffix . '/' ) ], [ 'ATEK303', '' ] ],
+                    home_url( $is_en ? '/atek303-fm1/' : '/atek303-fm1-eng/' ),
+                    $is_en
+                );
+                ?>
+                <section class="sw-split">
+                    <div>
+                        <span class="sw-kicker azul"><?php echo esc_html( $c['kicker'] ); ?></span>
+                        <h1>ATEK303</h1>
+                        <p class="lead"><?php echo esc_html( $c['subtitle'] ); ?></p>
+                        <p class="intro"><?php echo esc_html( $c['lead'] ); ?></p>
                         <?php animatek_fm1_icon_links( $icon_links ); ?>
-                        <p class="text-sm font-semibold">
-                            <a href="#manual" class="text-primary underline-offset-2 hover:underline"><?php echo esc_html( $c['more'][0] ); ?></a>
-                            <span class="<?php echo esc_attr( $s['muted'] ); ?>"> · </span>
-                            <a href="<?php echo esc_url( $vcv_url ); ?>" class="text-primary underline-offset-2 hover:underline"><?php echo esc_html( $c['more'][1] ); ?></a>
+                        <p class="sw-nota">
+                            <a href="#manual"><?php echo esc_html( $c['more'][0] ); ?></a> · <a href="<?php echo esc_url( $vcv_url ); ?>"><?php echo esc_html( $c['more'][1] ); ?></a>
                         </p>
                     </div>
                     <?php animatek_fm1_render_web_shot( $lang ); ?>
-                </div>
+                </section>
             </div>
-        </section>
+        </div>
 
         <section class="<?php echo esc_attr( $s['section'] ); ?>">
             <div class="grid gap-5 md:grid-cols-2">

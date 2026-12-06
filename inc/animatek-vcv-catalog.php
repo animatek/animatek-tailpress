@@ -638,14 +638,61 @@ function animatek_software_styles(): void {
     .atk-sw .sw-mas b{color:#fff;font-size:15px}
     .atk-sw .sw-fin{padding-bottom:90px}
 
+    /* Páginas de producto (NME, G1-Emu, UZZ para Live) */
+    .atk-sw .sw-split{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center;padding:36px 0 56px}
+    .atk-sw .sw-split h1{font-size:clamp(46px,6.5vw,72px);margin:0 0 10px}
+    .atk-sw .sw-split .lead{font-size:23px;color:var(--sw-sky);font-weight:600;margin:0 0 16px}
+    .atk-sw .sw-split .intro{font-size:19px;color:#CBD5E1;margin:0 0 22px}
+    .atk-sw .sw-split figure{margin:0}
+    .atk-sw .sw-split figure img{width:100%;border-radius:16px;border:1px solid var(--sw-line);box-shadow:0 30px 60px rgba(0,0,0,.5)}
+    .atk-sw .sw-split figcaption{color:var(--sw-dim);font-size:15px;margin-top:10px}
+    .atk-sw .sw-nota{font-size:16px;color:var(--sw-soft);margin:18px 0 0;max-width:560px}
+    .atk-sw .sw-nota a{color:var(--sw-sky);font-weight:700}
+    .atk-sw .sw-aviso{border-left:3px solid #FD9A00;padding-left:14px;font-size:15px;color:var(--sw-soft);margin:18px 0 0;max-width:560px}
+    .atk-sw .sw-btn.rojo{background:#FF424D;color:#fff}
+    .atk-sw .sw-btn.rojo:hover{background:#e63844}
+    .atk-sw .sw-lista-form{max-width:640px;margin-top:26px}
+    .atk-sw .sw-frase{font-size:clamp(24px,3vw,32px);font-weight:800;color:#fff;line-height:1.25;margin:0 0 28px;max-width:900px}
+    .atk-sw .sw-texto{font-size:19px;color:#CBD5E1;max-width:820px;margin:0 0 16px}
+    .atk-sw .sw-texto strong{color:#fff}
+    .atk-sw .sw-acord details{border:1px solid var(--sw-line);background:var(--sw-card);border-radius:16px;margin-bottom:12px}
+    .atk-sw .sw-acord summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px;font-size:21px;font-weight:800;color:#fff;min-height:44px}
+    .atk-sw .sw-acord summary::-webkit-details-marker{display:none}
+    .atk-sw .sw-acord summary span{margin-left:auto;color:var(--sw-dim);font-size:15px;font-weight:600;white-space:nowrap}
+    .atk-sw .sw-acord summary:after{content:"+";color:var(--sw-sky);font-size:26px;font-weight:400;line-height:1}
+    .atk-sw .sw-acord details[open] summary:after{content:"−"}
+    .atk-sw .sw-acord ul{list-style:none;margin:0;padding:0 24px 22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 32px}
+    .atk-sw .sw-lista li{border-top:1px solid var(--sw-line);padding:12px 0;font-size:17px;color:var(--sw-soft)}
+    .atk-sw .sw-lista li b,.atk-sw .sw-lista li strong{color:#fff;font-weight:700}
+    .atk-sw ul.sw-lista{list-style:none;margin:0;padding:0}
+    .atk-sw .sw-dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+    .atk-sw .sw-caja{background:var(--sw-card);border:1px solid var(--sw-line);border-radius:18px;padding:28px}
+    .atk-sw .sw-caja h2{font-size:26px;margin:0 0 14px}
+    .atk-sw .sw-caja p{color:#CBD5E1;font-size:17px;margin:0 0 12px}
+    .atk-sw .sw-caja .sw-enlaces{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+    .atk-sw .sw-caja .sw-enlaces a{color:var(--sw-sky);font-weight:700;font-size:16px}
+    .atk-sw .sw-caja .sw-enlaces a:hover{text-decoration:underline}
+    .atk-sw ol.sw-pasos{list-style:none;counter-reset:paso;margin:0 0 28px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    .atk-sw ol.sw-pasos li{counter-increment:paso;background:var(--sw-card);border:1px solid var(--sw-line);border-radius:18px;padding:24px 24px 24px 76px;position:relative}
+    .atk-sw ol.sw-pasos li:before{content:counter(paso);position:absolute;left:24px;top:22px;width:36px;height:36px;border-radius:50%;background:var(--sw-blue);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+    .atk-sw ol.sw-pasos b{color:#fff;font-size:19px;display:block;margin-bottom:6px}
+    .atk-sw ol.sw-pasos p{margin:0;color:var(--sw-soft);font-size:16px}
+    .atk-sw .sw-banda{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:center;background:linear-gradient(100deg,#0F1D3A,#0F172A 60%);border:1px solid #1E3A6E;border-radius:22px;padding:30px 34px}
+    .atk-sw .sw-banda h2{font-size:28px;margin:0 0 8px}
+    .atk-sw .sw-banda p{margin:0;color:#CBD5E1}
+    .atk-sw .sw-precio{font-size:44px;font-weight:900;color:#fff;line-height:1}
+    .atk-sw .sw-precio small{display:block;font-size:15px;font-weight:600;color:var(--sw-soft);margin-top:6px}
+    .atk-sw .sw-audio iframe{width:100%;height:300px;border:0;border-radius:16px}
+    .atk-sw .sw-marca{font-size:14px;color:var(--sw-dim);max-width:820px;margin:30px 0 0}
+
     @media (max-width:1000px){
         .atk-sw .sw-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
         .atk-sw .sw-cg,.atk-sw .sw-ult .sw-g{grid-template-columns:minmax(0,1fr)}
-        .atk-sw .sw-hero,.atk-sw .sw-ficha,.atk-sw .sw-nov,.atk-sw .sw-video{grid-template-columns:minmax(0,1fr)}
+        .atk-sw .sw-hero,.atk-sw .sw-ficha,.atk-sw .sw-nov,.atk-sw .sw-video,.atk-sw .sw-split,.atk-sw .sw-banda{grid-template-columns:minmax(0,1fr)}
         .atk-sw .sw-foto img{height:380px}
     }
     @media (max-width:700px){
-        .atk-sw .sw-puertas,.atk-sw .sw-io{grid-template-columns:minmax(0,1fr)}
+        .atk-sw .sw-puertas,.atk-sw .sw-io,.atk-sw .sw-dos,.atk-sw ol.sw-pasos,.atk-sw .sw-acord ul{grid-template-columns:minmax(0,1fr)}
         .atk-sw .sw-pu{min-height:300px}
     }
     @media (max-width:560px){
@@ -957,4 +1004,39 @@ function animatek_vcv_ficha_render( string $key, string $locale = 'es' ): void {
         </div>
     </main>
     <?php
+}
+
+/** La fila de arriba de una página de software: la ruta y el botón de idioma. */
+function animatek_software_top( array $trail, string $other_url, bool $is_en ): void {
+    ?>
+    <div class="sw-top">
+        <nav aria-label="<?php echo esc_attr( $is_en ? 'Breadcrumb' : 'Ruta' ); ?>">
+            <?php foreach ( $trail as $n => [ $label, $url ] ) : ?>
+                <?php echo $n > 0 ? ' › ' : ''; ?><?php if ( $url ) : ?><a href="<?php echo esc_url( $url ); ?>"><?php echo esc_html( $label ); ?></a><?php else : ?><span aria-current="page"><?php echo esc_html( $label ); ?></span><?php endif; ?>
+            <?php endforeach; ?>
+        </nav>
+        <a class="sw-lang" href="<?php echo esc_url( $other_url ); ?>" hreflang="<?php echo $is_en ? 'es' : 'en'; ?>"><?php echo $is_en ? 'ES' : 'EN'; ?></a>
+    </div>
+    <?php
+}
+
+/** «Título - texto» o «Título: texto» → [título, texto]; si no hay separador, título vacío. */
+function animatek_software_split( string $item ): array {
+    foreach ( [ ' - ', ': ' ] as $sep ) {
+        $pos = strpos( $item, $sep );
+        if ( false !== $pos && $pos < 70 ) {
+            return [ substr( $item, 0, $pos ), substr( $item, $pos + strlen( $sep ) ) ];
+        }
+    }
+    return [ '', $item ];
+}
+
+/** Una lista con el título de cada elemento en negrita. */
+function animatek_software_list( array $items, string $class = 'sw-lista' ): void {
+    echo '<ul class="' . esc_attr( $class ) . '">';
+    foreach ( $items as $item ) {
+        [ $title, $text ] = animatek_software_split( $item );
+        echo '<li>' . ( $title ? '<b>' . esc_html( $title ) . '.</b> ' : '' ) . esc_html( $text ) . '</li>';
+    }
+    echo '</ul>';
 }

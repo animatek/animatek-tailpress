@@ -7,8 +7,6 @@ function animatek_g1_emu_render_page( string $locale = 'es' ): void {
 
     $github = 'https://github.com/animatek/G1-Emu';
     $patreon_url = 'https://www.patreon.com/c/animatek';
-    $button = 'inline-flex min-h-11 items-center justify-center rounded-full px-5 py-3 text-sm font-extrabold transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary';
-    $card   = 'rounded-lg border border-zinc-300 bg-white p-6 shadow-sm dark:border-zinc-700 dark:bg-zinc-900';
     $copy = $is_en ? [
         'badge' => 'Pre-alpha · Open source · GPLv3',
         'subtitle' => 'The Nord Modular G1, emulated.',
@@ -92,106 +90,92 @@ function animatek_g1_emu_render_page( string $locale = 'es' ): void {
         'Conecta el editor' => 'En Animatek NME, selecciona PC Port como entrada y salida MIDI. En Windows se utilizan dos cables loopMIDI separados: sigue la guía enlazada más abajo.',
         'Carga un patch y toca' => 'Los slots empiezan vacíos. Crea o abre un archivo .pch en el editor, envíalo al emulador y manda notas por el puerto MIDI. Sin un patch cargado no hay sonido.',
     ];
+    animatek_software_styles();
     ?>
-    <main id="primary" class="bg-zinc-100 text-zinc-950 dark:bg-zinc-950 dark:text-white">
-        <section class="relative overflow-hidden bg-slate-50 text-slate-900 dark:bg-zinc-900 dark:text-white">
-            <div class="pointer-events-none absolute inset-0 opacity-40 hero-grid"></div>
-            <div class="relative mx-auto max-w-7xl px-6 py-16 sm:px-10 lg:py-20">
-                <div class="mb-8 flex flex-wrap items-center gap-3">
-                    <?php animatek_vcv_modules_nav( 'g1-emu' . $suffix, $is_en ? 'en' : 'es' ); ?>
-                    <a href="<?php echo esc_url( home_url( $is_en ? '/g1-emu/' : '/g1-emu-eng/' ) ); ?>" hreflang="<?php echo esc_attr( $is_en ? 'es' : 'en' ); ?>" lang="<?php echo esc_attr( $is_en ? 'es' : 'en' ); ?>" class="inline-flex min-h-9 items-center justify-center rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 transition hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-primary"><?php echo esc_html( $is_en ? 'ES' : 'EN' ); ?></a>
-                </div>
-                <div class="grid items-center gap-10 lg:grid-cols-2">
-                    <div class="space-y-6">
-                        <p class="text-xs font-black uppercase tracking-widest text-red-700 dark:text-red-300"><?php echo esc_html( $copy['badge'] ); ?></p>
-                        <div class="space-y-3">
-                            <h1 class="text-5xl font-black leading-none sm:text-6xl lg:text-7xl">G1-Emu</h1>
-                            <p class="text-xl font-semibold text-yellow-700 sm:text-2xl dark:text-[#F4D35E]"><?php echo esc_html( $copy['subtitle'] ); ?></p>
-                        </div>
-                        <p class="max-w-2xl text-lg leading-relaxed text-slate-600 dark:text-zinc-300"><?php echo esc_html( $copy['hero'] ); ?></p>
-                        <div class="flex flex-wrap gap-3">
-                            <a href="<?php echo esc_url( $patreon_url ); ?>" target="_blank" rel="noopener noreferrer" class="<?php echo esc_attr( $button ); ?> bg-[#FF424D] text-white shadow-lg hover:bg-[#e63844] focus-visible:outline-[#FF424D]"><?php echo esc_html( $copy['patreon'] ); ?></a>
-                            <a href="<?php echo esc_url( $github . '/releases' ); ?>" class="<?php echo esc_attr( $button ); ?> bg-primary text-white hover:bg-primary/90"><?php echo esc_html( $copy['download'] ); ?></a>
-                            <a href="<?php echo esc_url( $github ); ?>" class="<?php echo esc_attr( $button ); ?> border border-slate-300 bg-white text-slate-900 hover:bg-slate-100"><?php echo esc_html( $copy['repository'] ); ?></a>
-                        </div>
-                        <p class="border-l-4 border-yellow-400 pl-4 text-sm leading-relaxed text-slate-600 dark:text-zinc-300"><?php echo esc_html( $copy['rom_notice'] ); ?></p>
+    <main id="primary" class="atk-sw">
+        <div class="sw-wrap">
+            <?php animatek_software_top( [ [ 'Software', home_url( '/software' . $suffix . '/' ) ], [ 'G1-Emu', '' ] ], home_url( $is_en ? '/g1-emu/' : '/g1-emu-eng/' ), $is_en ); ?>
+
+            <section class="sw-split">
+                <div>
+                    <span class="sw-kicker azul"><?php echo esc_html( $copy['badge'] ); ?></span>
+                    <h1>G1-Emu</h1>
+                    <p class="lead"><?php echo esc_html( $copy['subtitle'] ); ?></p>
+                    <p class="intro"><?php echo esc_html( $copy['hero'] ); ?></p>
+                    <div class="sw-ctas">
+                        <a class="sw-btn azul" href="<?php echo esc_url( $github . '/releases' ); ?>"><?php echo esc_html( $copy['download'] ); ?></a>
+                        <a class="sw-btn rojo" href="<?php echo esc_url( $patreon_url ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $copy['patreon'] ); ?></a>
+                        <a class="sw-btn sec" href="<?php echo esc_url( $github ); ?>"><?php echo esc_html( $copy['repository'] ); ?></a>
                     </div>
-                    <div class="space-y-6">
-                    <figure>
-                        <div class="overflow-hidden rounded-lg border border-zinc-700 bg-zinc-950 shadow-2xl">
-                            <img src="<?php echo esc_url( get_theme_file_uri( 'images/g1-emu.png' ) ); ?>" alt="<?php echo esc_attr( $copy['image_alt'] ); ?>" class="h-auto w-full" width="1600" height="660" fetchpriority="high">
-                        </div>
-                        <figcaption class="mt-3 text-sm text-slate-500 dark:text-zinc-400"><?php echo esc_html( $copy['caption'] ); ?></figcaption>
-                    </figure>
-                    <?php get_template_part( 'template-parts/brevo-form-g1', null, [ 'locale' => $is_en ? 'en' : 'es', 'compact' => true ] ); ?>
+                    <p class="sw-aviso"><?php echo esc_html( $copy['rom_notice'] ); ?></p>
+                </div>
+                <figure>
+                    <img src="<?php echo esc_url( get_theme_file_uri( 'images/g1-emu.png' ) ); ?>" alt="<?php echo esc_attr( $copy['image_alt'] ); ?>" width="1600" height="660" fetchpriority="high">
+                    <figcaption><?php echo esc_html( $copy['caption'] ); ?></figcaption>
+                </figure>
+            </section>
+
+            <section class="sw-bloque" aria-labelledby="g1-features">
+                <h2 id="g1-features"><?php echo esc_html( $copy['features_title'] ); ?></h2>
+                <p class="sw-texto"><?php echo esc_html( $copy['intro'] ); ?></p>
+                <div class="sw-puntos" style="margin-top:26px">
+                    <?php foreach ( $features as $title => $text ) : ?>
+                        <div><b><?php echo esc_html( $title ); ?></b><p><?php echo esc_html( $text ); ?></p></div>
+                    <?php endforeach; ?>
+                </div>
+            </section>
+
+            <section class="sw-bloque" aria-labelledby="g1-listen">
+                <div class="sw-video">
+                    <iframe src="https://www.youtube-nocookie.com/embed/3Pyff1PP19w" title="<?php echo esc_attr( $copy['video_title'] ); ?>" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    <div>
+                        <h2 id="g1-listen" style="margin-bottom:14px"><?php echo esc_html( $copy['listen_title'] ); ?></h2>
+                        <p><?php echo esc_html( $copy['listen_text'] ); ?></p>
                     </div>
                 </div>
-            </div>
-        </section>
+            </section>
 
-        <section class="mx-auto max-w-7xl px-6 py-16 sm:px-10" aria-labelledby="g1-features">
-            <div class="mb-10 grid gap-6 border-b border-zinc-300 pb-10 dark:border-zinc-700 lg:grid-cols-2">
-                <h2 id="g1-features" class="text-3xl font-black sm:text-5xl"><?php echo esc_html( $copy['features_title'] ); ?></h2>
-                <p class="text-xl leading-relaxed text-zinc-700 dark:text-zinc-300"><?php echo esc_html( $copy['intro'] ); ?></p>
-            </div>
-            <div class="grid gap-5 md:grid-cols-2">
-                <?php foreach ( $features as $title => $text ) : ?>
-                    <article class="<?php echo esc_attr( $card ); ?>">
-                        <h3 class="mb-3 text-xl font-black"><?php echo esc_html( $title ); ?></h3>
-                        <p class="leading-relaxed text-zinc-700 dark:text-zinc-300"><?php echo esc_html( $text ); ?></p>
-                    </article>
-                <?php endforeach; ?>
-            </div>
-        </section>
-
-        <section class="mx-auto max-w-5xl px-6 pb-16 sm:px-10" aria-labelledby="g1-listen">
-            <h2 id="g1-listen" class="text-3xl font-black sm:text-4xl"><?php echo esc_html( $copy['listen_title'] ); ?></h2>
-            <p class="mt-4 max-w-3xl text-lg leading-relaxed text-zinc-700 dark:text-zinc-300"><?php echo esc_html( $copy['listen_text'] ); ?></p>
-            <div class="mt-8 overflow-hidden rounded-lg border border-zinc-300 bg-black shadow-xl dark:border-zinc-700" style="position:relative;padding-top:56.25%;">
-                <iframe src="https://www.youtube-nocookie.com/embed/3Pyff1PP19w" title="<?php echo esc_attr( $copy['video_title'] ); ?>" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0;" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-            </div>
-        </section>
-
-        <section class="bg-white dark:bg-zinc-900" aria-labelledby="g1-start">
-            <div class="mx-auto max-w-7xl px-6 py-16 sm:px-10">
-                <h2 id="g1-start" class="text-3xl font-black sm:text-4xl"><?php echo esc_html( $copy['start_title'] ); ?></h2>
-                <ol class="mt-8 grid gap-5 md:grid-cols-2">
-                    <?php $number = 0; ?>
+            <section class="sw-bloque" aria-labelledby="g1-start">
+                <h2 id="g1-start"><?php echo esc_html( $copy['start_title'] ); ?></h2>
+                <ol class="sw-pasos">
                     <?php foreach ( $steps as $title => $text ) : ?>
-                        <li class="border-t border-zinc-300 pt-5 dark:border-zinc-700">
-                            <span class="text-sm font-black text-primary"><?php echo esc_html( sprintf( '%02d', ++$number ) ); ?></span>
-                            <h3 class="my-3 text-xl font-black"><?php echo esc_html( $title ); ?></h3>
-                            <p class="leading-relaxed text-zinc-700 dark:text-zinc-300"><?php echo esc_html( $text ); ?></p>
-                        </li>
+                        <li><b><?php echo esc_html( $title ); ?></b><p><?php echo esc_html( $text ); ?></p></li>
                     <?php endforeach; ?>
                 </ol>
-                <div class="mt-8 flex flex-wrap gap-3">
-                    <a href="<?php echo esc_url( home_url( '/animatek-nme' . $suffix . '/' ) ); ?>" class="<?php echo esc_attr( $button ); ?> bg-primary text-white"><?php echo esc_html( $copy['nme'] ); ?></a>
-                    <a href="<?php echo esc_url( $github . '/blob/main/README.md' ); ?>" class="<?php echo esc_attr( $button ); ?> border border-slate-300 bg-white text-slate-900"><?php echo esc_html( $copy['docs'] ); ?></a>
-                    <a href="<?php echo esc_url( $github . '/blob/main/WINDOWS.md' ); ?>" class="<?php echo esc_attr( $button ); ?> border border-slate-300 bg-white text-slate-900"><?php echo esc_html( $copy['windows'] ); ?></a>
+                <div class="sw-ctas">
+                    <a class="sw-btn azul" href="<?php echo esc_url( home_url( '/animatek-nme' . $suffix . '/' ) ); ?>"><?php echo esc_html( $copy['nme'] ); ?></a>
+                    <a class="sw-btn sec" href="<?php echo esc_url( $github . '/blob/main/README.md' ); ?>"><?php echo esc_html( $copy['docs'] ); ?></a>
+                    <a class="sw-btn sec" href="<?php echo esc_url( $github . '/blob/main/WINDOWS.md' ); ?>"><?php echo esc_html( $copy['windows'] ); ?></a>
                 </div>
-            </div>
-        </section>
+            </section>
 
-        <section class="mx-auto grid max-w-7xl gap-6 px-6 py-16 sm:px-10 lg:grid-cols-2">
-            <div class="<?php echo esc_attr( $card ); ?>">
-                <h2 class="text-2xl font-black"><?php echo esc_html( $copy['community_title'] ); ?></h2>
-                <p class="mt-4 leading-relaxed text-zinc-700 dark:text-zinc-300"><?php echo esc_html( $copy['status'] ); ?></p>
-                <p class="mt-4 leading-relaxed text-zinc-700 dark:text-zinc-300"><?php echo esc_html( $copy['contribute_text'] ); ?></p>
-                <div class="mt-6 flex flex-wrap gap-4 text-sm font-bold text-primary">
-                    <a class="underline underline-offset-4" href="<?php echo esc_url( $github . '/blob/main/CONTRIBUTING.md' ); ?>"><?php echo esc_html( $copy['contribute'] ); ?></a>
-                    <a class="underline underline-offset-4" href="<?php echo esc_url( $github . '/issues' ); ?>"><?php echo esc_html( $copy['issues'] ); ?></a>
-                    <a class="underline underline-offset-4" href="<?php echo esc_url( $github . '/blob/main/ROADMAP.md' ); ?>"><?php echo esc_html( $copy['roadmap'] ); ?></a>
+            <section class="sw-bloque">
+                <h2><?php echo esc_html( $is_en ? 'G1 news in your inbox' : 'Novedades del G1 en tu correo' ); ?></h2>
+                <div class="sw-lista-form"><?php get_template_part( 'template-parts/brevo-form-g1', null, [ 'locale' => $is_en ? 'en' : 'es', 'compact' => true ] ); ?></div>
+            </section>
+
+            <section class="sw-bloque sw-fin">
+                <div class="sw-dos">
+                    <div class="sw-caja">
+                        <h2><?php echo esc_html( $copy['community_title'] ); ?></h2>
+                        <p><?php echo esc_html( $copy['status'] ); ?></p>
+                        <p><?php echo esc_html( $copy['contribute_text'] ); ?></p>
+                        <div class="sw-enlaces">
+                            <a href="<?php echo esc_url( $github . '/blob/main/CONTRIBUTING.md' ); ?>"><?php echo esc_html( $copy['contribute'] ); ?></a>
+                            <a href="<?php echo esc_url( $github . '/issues' ); ?>"><?php echo esc_html( $copy['issues'] ); ?></a>
+                            <a href="<?php echo esc_url( $github . '/blob/main/ROADMAP.md' ); ?>"><?php echo esc_html( $copy['roadmap'] ); ?></a>
+                        </div>
+                    </div>
+                    <div class="sw-caja">
+                        <h2><?php echo esc_html( $copy['independent_title'] ); ?></h2>
+                        <p><?php echo esc_html( $copy['credits'] ); ?></p>
+                        <p><?php echo esc_html( $copy['trademarks'] ); ?></p>
+                        <p><?php echo esc_html( $copy['own_rom'] ); ?></p>
+                        <div class="sw-enlaces"><a href="<?php echo esc_url( $github ); ?>"><?php echo esc_html( $copy['explore'] ); ?> →</a></div>
+                    </div>
                 </div>
-            </div>
-            <div class="<?php echo esc_attr( $card ); ?>">
-                <h2 class="text-2xl font-black"><?php echo esc_html( $copy['independent_title'] ); ?></h2>
-                <p class="mt-4 leading-relaxed text-zinc-700 dark:text-zinc-300"><?php echo esc_html( $copy['credits'] ); ?></p>
-                <p class="mt-4 leading-relaxed text-zinc-700 dark:text-zinc-300"><?php echo esc_html( $copy['trademarks'] ); ?></p>
-                <p class="mt-4 leading-relaxed text-zinc-700 dark:text-zinc-300"><?php echo esc_html( $copy['own_rom'] ); ?></p>
-                <a href="<?php echo esc_url( $github ); ?>" class="<?php echo esc_attr( $button ); ?> mt-6 bg-primary text-white"><?php echo esc_html( $copy['explore'] ); ?></a>
-            </div>
-        </section>
+            </section>
+        </div>
     </main>
     <?php
 }
