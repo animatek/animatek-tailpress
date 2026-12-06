@@ -87,11 +87,16 @@ antes de empaquetar:
 # 2. commit y push a main
 git tag vX.Y.Z && git push origin vX.Y.Z
 gh release create vX.Y.Z --title "vX.Y.Z" --notes "…"
-# 3. esperar al workflow
-# 4. WordPress -> Escritorio -> Actualizaciones -> Comprobar de nuevo -> Actualizar
+# 3. esperar al workflow: su ultimo paso instala el tema en animatek.net (desde el 2026-12-06)
+# 4. (solo si ese paso falla) WordPress -> Actualizaciones -> Comprobar de nuevo -> Actualizar
 # 5. purgar LiteSpeed
 # 6. purgar Cloudflare (APO): cachea el HTML aparte de LiteSpeed
 ```
+
+**La instalación es automática desde el 2026-12-06.** El último paso de `release.yml` llama a la
+gestión remota de Git Updater (`/wp-json/git-updater/v1/update/?key=…&theme=animatek-tailpress&tag=vX.Y.Z&override=1`)
+con la clave del secreto `GIT_UPDATER_KEY` (Ajustes → Git Updater → Remote Management). Sin `override` responde 418.
+Si el paso falla, la release sigue publicada y se actualiza a mano como antes. Las cachés hay que purgarlas igual.
 
 **Cloudflare guarda su propia copia del HTML** (APO, `cf-cache-status: HIT`). Purgar solo
 LiteSpeed no basta: el 2026-10-01 `/software/` llevaba **16 días** (`age: 1370581`) sirviendo
