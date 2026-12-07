@@ -130,3 +130,91 @@ function animatek_labs_home_block(): void {
     </section>
     <?php
 }
+
+/**
+ * La cabecera de un Lab, como las fichas de software: ruta, título, texto, pastillas e imagen.
+ * Lleva la clase animatek-hero-section para que la impresión del PDF la siga reconociendo.
+ *
+ * @param array $a name, kicker, title, version, lead, chips, image, image_alt.
+ */
+function animatek_lab_hero( array $a ): void {
+    animatek_software_styles();
+    ?>
+    <div class="atk-sw animatek-hero-section">
+        <div class="sw-wrap">
+            <?php animatek_software_top( [ [ 'Inicio', home_url( '/' ) ], [ 'Labs', home_url( '/labs/' ) ], [ $a['name'], '' ] ], '', false ); ?>
+            <section class="sw-split sw-lab">
+                <div>
+                    <span class="sw-kicker azul"><?php echo esc_html( $a['kicker'] ); ?></span>
+                    <h1><?php echo esc_html( $a['title'] ); ?><?php if ( ! empty( $a['version'] ) ) : ?> <span style="color:var(--sw-sky)"><?php echo esc_html( $a['version'] ); ?></span><?php endif; ?></h1>
+                    <p class="intro"><?php echo esc_html( $a['lead'] ); ?></p>
+                    <?php if ( ! empty( $a['chips'] ) ) : ?>
+                        <div class="sw-chips"><?php foreach ( $a['chips'] as $chip ) : ?><span><?php echo esc_html( $chip ); ?></span><?php endforeach; ?></div>
+                    <?php endif; ?>
+                </div>
+                <figure>
+                    <img src="<?php echo esc_url( $a['image'] ); ?>" alt="<?php echo esc_attr( $a['image_alt'] ); ?>" fetchpriority="high">
+                </figure>
+            </section>
+        </div>
+    </div>
+    <?php
+}
+
+/**
+ * La capa de estilo de los Labs: el contenido sigue escrito con Tailwind en cada plantilla, y esto lo pasa
+ * al aspecto de las cuatro puertas sin reescribirlo. Solo en pantalla: el PDF del FM-1 Lab sale de
+ * imprimir la página y se queda como estaba. Va acotado a .atk-lab y con html[data-theme] delante
+ * para ganar a dark.css, que fuerza fondos y colores con !important.
+ */
+function animatek_labs_skin(): void {
+    static $done = false;
+    if ( $done ) {
+        return;
+    }
+    $done = true;
+    ?>
+    <style id="animatek-labs-skin">
+    @media screen{
+    html[data-theme] .atk-lab{background:#070B14!important;color:#E5E7EB;padding-bottom:40px}
+    html[data-theme] .atk-lab #locked-content{font-size:18px;line-height:1.6;max-width:1200px;margin:0 auto}
+    html[data-theme] .atk-lab #locked-content > .absolute{background:linear-gradient(rgba(7,11,20,0),#070B14)!important}
+
+    /* Las secciones dejan de ser cajas: una línea arriba y aire */
+    html[data-theme] .atk-lab section[id^="seccion-"],html[data-theme] .atk-lab section#descargas{max-width:1200px;padding-left:24px;padding-right:24px;margin-bottom:0!important}
+    html[data-theme] .atk-lab #locked-content section[id^="seccion-"] > div.rounded-\[1\.75rem\],
+    html[data-theme] .atk-lab #locked-content section#descargas > div.rounded-\[1\.75rem\],
+    html[data-theme] .atk-lab #locked-content > section > .grid > article{background:transparent!important;border:0!important;border-top:1px solid #1E293B!important;border-radius:0!important;box-shadow:none!important;padding:56px 0!important;overflow:visible!important}
+    html[data-theme] .atk-lab #locked-content > section{padding-top:0!important;padding-bottom:0!important}
+
+    /* Títulos en blanco y más grandes */
+    html[data-theme] .atk-lab h2{color:#fff!important;font-weight:900!important;letter-spacing:-.02em;font-size:clamp(28px,3.4vw,36px)!important;line-height:1.15!important}
+    html[data-theme] .atk-lab h3,html[data-theme] .atk-lab h4{color:#fff!important}
+
+    /* Tarjetas de dentro, con los colores de las puertas */
+    html[data-theme] .atk-lab #locked-content .bg-white,
+    html[data-theme] .atk-lab #locked-content .bg-slate-50,
+    html[data-theme] .atk-lab #locked-content .bg-slate-100,
+    html[data-theme] .atk-lab #locked-content .dark\:bg-slate-800\/40,
+    html[data-theme] .atk-lab #locked-content .dark\:bg-slate-900,
+    html[data-theme] .atk-lab #locked-content .dark\:bg-slate-800{background-color:#0F172A!important}
+    html[data-theme] .atk-lab #locked-content [class*="border-slate-"],html[data-theme] .atk-lab #locked-content [class*="dark:border-white"],html[data-theme] .atk-lab #locked-content [class*="dark:border-slate"]{border-color:#1E293B!important}
+    html[data-theme] .atk-lab #locked-content .rounded-xl,html[data-theme] .atk-lab #locked-content .rounded-2xl{border-radius:16px}
+
+    /* Letra: más grande y más clara */
+    html[data-theme] .atk-lab #locked-content .text-sm{font-size:16px!important;line-height:1.55!important}
+    html[data-theme] .atk-lab #locked-content .text-xs{font-size:14px!important;line-height:1.5!important}
+    html[data-theme] .atk-lab #locked-content .text-slate-600,html[data-theme] .atk-lab #locked-content .text-slate-700,html[data-theme] .atk-lab #locked-content .dark\:text-slate-300,html[data-theme] .atk-lab #locked-content .text-gray-600{color:#CBD5E1!important}
+    html[data-theme] .atk-lab #locked-content .text-slate-500,html[data-theme] .atk-lab #locked-content .dark\:text-slate-400{color:#94A3B8!important}
+    html[data-theme] .atk-lab #locked-content .text-slate-900,html[data-theme] .atk-lab #locked-content .text-slate-800{color:#fff!important}
+
+    /* El formulario del bloqueo, centrado sobre el fondo */
+    html[data-theme] .atk-lab #locker-gate{margin-top:8px}
+    .atk-sw .sw-split.sw-lab{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+    .atk-sw .sw-split.sw-lab h1{font-size:clamp(40px,5vw,60px)}
+    @media (max-width:1000px){.atk-sw .sw-split.sw-lab{grid-template-columns:minmax(0,1fr)}}
+    @media (max-width:640px){html[data-theme] .atk-lab #locked-content section[id^="seccion-"] > div.rounded-\[1\.75rem\],html[data-theme] .atk-lab #locked-content > section > .grid > article{padding:40px 0!important}}
+    }
+    </style>
+    <?php
+}

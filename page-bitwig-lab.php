@@ -8,26 +8,21 @@ get_header();
 $bitwig_buy_url = 'https://www.bitwig.com/en/buy/?ref=220025';
 ?>
 
-<main id="primary" class="bg-slate-100 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+<main id="primary" class="atk-lab">
 
-    <!-- Hero Section -->
-    <section class="relative overflow-hidden mb-24 px-6 sm:px-10 py-28 lg:py-32 text-slate-50"
-        style="background-image: linear-gradient(90deg, rgba(15,23,42,0.86) 0%, rgba(15,23,42,0.7) 42%, rgba(15,23,42,0.22) 100%), url('https://animatek.net/wp-content/uploads/2026/04/GRID_portada.webp'); background-size: cover; background-position: center right; background-repeat: no-repeat;">
-        <div class="relative max-w-7xl mx-auto z-10">
-            <div class="max-w-4xl space-y-6">
-                <span class="inline-flex items-center gap-2 px-3 py-1 text-xs font-bold tracking-[0.18em] uppercase border border-white/20 rounded-full bg-white/10 text-white">
-                    Bitwig Lab
-                </span>
-                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight text-white">
-                    Bitwig Starter Pack
-                </h1>
-                <p class="text-xl text-slate-300 leading-relaxed max-w-3xl">
-                    Guia de iniciacion para empezar con Bitwig desde cero: ecosistema, primeros pasos en The Grid,
-                    ventana principal y modulos basicos para construir tus primeros patches.
-                </p>
-            </div>
-        </div>
-    </section>
+<?php
+    require_once get_theme_file_path( 'inc/animatek-labs.php' );
+    animatek_labs_skin();
+    animatek_lab_hero( [
+        'name'      => 'Bitwig Lab',
+        'kicker'    => 'Bitwig Lab · gratis',
+        'title'     => 'Bitwig Starter Pack',
+        'lead'      => 'Guía de iniciación para empezar con Bitwig desde cero: ecosistema, primeros pasos en The Grid, ventana principal y módulos básicos para construir tus primeros patches.',
+        'chips'     => [ 'The Grid', 'Patches y presets para descargar' ],
+        'image'     => 'https://animatek.net/wp-content/uploads/2026/04/GRID_portada.webp',
+        'image_alt' => 'Un patch de The Grid en Bitwig',
+    ] );
+    ?>
 
 
     <?php

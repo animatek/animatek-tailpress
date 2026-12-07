@@ -126,31 +126,22 @@ get_header();
     }
 </style>
 
-<main id="primary" class="bg-slate-200 text-slate-900">
+<main id="primary" class="atk-lab">
 
-    <!-- Hero Section -->
-    <section class="animatek-hero-section relative overflow-hidden mb-24 px-6 sm:px-10 py-32 text-slate-50"
-        style="background-image: linear-gradient(135deg, rgba(15,23,42,0.9), rgba(15,23,42,0.8)), url('https://animatek.net/wp-content/uploads/2025/04/VCVportada.webp'); background-size: cover; background-position: center; background-repeat: no-repeat;">
-
-        <div class="relative max-w-7xl mx-auto grid gap-12 z-10">
-            <div class="space-y-6">
-                <span
-                    class="inline-flex items-center gap-2 px-3 py-1 text-xs font-bold tracking-[0.18em] uppercase border border-white/20 rounded-full bg-white/10 text-white">
-                    VCV Rack Lab
-                </span>
-                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight text-white">
-                    VCV Rack Starter Pack <span
-                        class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-cyan-300">v2.0</span>
-                </h1>
-                <p class="text-xl text-slate-300 leading-relaxed max-w-3xl">
-                    Tu guía esencial para dominar la síntesis modular. Desde la primera conexión hasta la creación de
-                    parches complejos.
-                </p>
-
-
-            </div>
-        </div>
-    </section>
+<?php
+    require_once get_theme_file_path( 'inc/animatek-labs.php' );
+    animatek_labs_skin();
+    animatek_lab_hero( [
+        'name'      => 'VCV Rack Lab',
+        'kicker'    => 'VCV Rack Lab · gratis',
+        'title'     => 'VCV Rack Starter Pack',
+        'version'   => 'v2.0',
+        'lead'      => 'Tu guía esencial para dominar la síntesis modular. Desde la primera conexión hasta la creación de parches complejos.',
+        'chips'     => [ '12 secciones', 'Patches para descargar', 'Guía web + PDF' ],
+        'image'     => 'https://animatek.net/wp-content/uploads/2025/04/VCVportada.webp',
+        'image_alt' => 'Un patch de VCV Rack',
+    ] );
+    ?>
 
 
     <?php

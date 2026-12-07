@@ -2,6 +2,14 @@
 
 All notable changes to TailPress will be documented in this file.
 
+## [5.14.0] - 2026-12-07
+
+### Cambiado — Claude
+- **Los tres Labs con el estilo de las cuatro puertas** (`/vcvrack-lab/`, `/bitwig-lab/`, `/fm1-lab/`): cabecera nueva
+  (`animatek_lab_hero()`) con la ruta Inicio › Labs › nombre, versión, chips e imagen al lado; capa de estilo
+  (`animatek_labs_skin()`, solo en `@media screen`) que quita las cajas grandes de las secciones, pone títulos en blanco,
+  letra mayor y las tarjetas en los colores de la sección Software. Contenido sin cambiar; el PDF del FM-1 Lab, igual.
+
 ## [5.13.0] - 2026-12-06
 
 ### Añadido — Claude
