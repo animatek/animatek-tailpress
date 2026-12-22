@@ -2,6 +2,22 @@
 
 All notable changes to TailPress will be documented in this file.
 
+## [5.15.0] - 2026-12-22
+
+### Añadido — Claude
+- **Páginas legales nuevas** (`template-parts/legal/`, `inc/animatek-legal.php`) en las direcciones de siempre:
+  condiciones de compra, devoluciones, y aviso legal, privacidad y cookies. El texto de WordPress deja de mostrarse,
+  pero no se borra. NIF y domicilio se escriben en Ajustes → Generales y no se pintan si están vacíos.
+- **Desistir de una compra** (`/reembolso_devoluciones/#desistir`, enlazado en el pie): formulario con «Confirmar
+  desistimiento» y justificante por correo con fecha, hora y contenido. Se guarda en el menú «Desistimientos».
+  Art. 106 bis del RDL 1/2007 (Real Decreto-ley 44/2026), obligatorio desde el 25/01/2027.
+- **Casilla obligatoria en el pago** para pedir el acceso inmediato y aceptar que se pierde el plazo de devolución
+  del contenido digital (art. 103.m). Queda guardada en el pedido de SureCart.
+
+### Cambiado — Claude
+- La ficha del curso enseña una portada y no carga YouTube, ni sus cookies, hasta que se pulsa.
+- El logo de YouTube de `/sobre-mi/` se pide sin cookies de Wikimedia.
+
 ## [5.14.0] - 2026-12-07
 
 ### Cambiado — Claude

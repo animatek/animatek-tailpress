@@ -184,7 +184,7 @@ get_header();
 
                     <div class="group h-full bg-slate-50/80 border border-slate-200 rounded-2xl p-6 flex flex-col gap-5 shadow-sm hover:-translate-y-1 hover:shadow-lg transition-all">
                         <div class="flex items-center gap-3">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/e/ef/Youtube_logo.png" alt="YouTube" class="h-6 shrink-0">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/e/ef/Youtube_logo.png" crossorigin="anonymous" alt="YouTube" class="h-6 shrink-0">
                             <h3 class="text-xl font-bold text-slate-900">Canal de YouTube</h3>
                         </div>
                         <p class="text-sm sm:text-base text-slate-700 leading-relaxed flex-1">

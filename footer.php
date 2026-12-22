@@ -72,8 +72,10 @@
 
                 <!-- Legal Links -->
                 <div class="flex flex-wrap justify-center gap-6 text-sm font-medium">
-                    <a href="/politica-privacidad/" class="hover:text-white transition-colors duration-300">Información Legal</a>
-                    <a href="/condiciones-y-contratacion/" class="hover:text-white transition-colors duration-300">Condiciones y Contratación</a>
+                    <a href="/politica-privacidad/" class="hover:text-white transition-colors duration-300">Aviso legal, privacidad y cookies</a>
+                    <a href="/condiciones-y-contratacion/" class="hover:text-white transition-colors duration-300">Condiciones de compra</a>
+                    <a href="/reembolso_devoluciones/" class="hover:text-white transition-colors duration-300">Devoluciones</a>
+                    <a href="/reembolso_devoluciones/#desistir" class="hover:text-white transition-colors duration-300">Desistir de una compra</a>
                 </div>
 
                 <!-- Copyright -->
