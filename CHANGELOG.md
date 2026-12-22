@@ -2,6 +2,12 @@
 
 All notable changes to TailPress will be documented in this file.
 
+## [5.15.1] - 2026-12-22
+
+### Corregido — Claude
+- **Inscripción en los cursos de pago** (`inc/animatek-cursos-pago.php`): el acceso solo se da tras la compra en SureCart,
+  o desde el panel y OttoKit. Si SureCart no responde, la ficha lo dice en vez de ofrecer la inscripción gratuita.
+
 ## [5.15.0] - 2026-12-22
 
 ### Añadido — Claude
