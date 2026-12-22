@@ -38,6 +38,8 @@ tailpress();
 
 require_once get_theme_file_path( 'inc/animatek-legal.php' );
 require_once get_theme_file_path( 'inc/animatek-cursos-pago.php' );
+require_once get_theme_file_path( 'inc/animatek-archivos-pago.php' );
+require_once get_theme_file_path( 'inc/animatek-privacidad.php' );
 
 
 // Tutor LMS 4: la web es dark-only, forzamos su tema oscuro nativo.

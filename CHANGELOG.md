@@ -2,6 +2,14 @@
 
 All notable changes to TailPress will be documented in this file.
 
+## [5.15.2] - 2026-12-22
+
+### Seguridad — Claude
+- Los archivos de las clases de pago se entregan solo a quien tiene el curso (`inc/animatek-archivos-pago.php`). La regla va en
+  `uploads/.htaccess`, se escribe al entrar en el panel y se quita al cambiar de tema. Los archivos no se mueven.
+- Los datos de las cuentas de alumno dejan de ser públicos: API de Tutor, fichas de `/profile/` y lista de usuarios
+  (`inc/animatek-privacidad.php`). Cabeceras X-Frame-Options, nosniff y Referrer-Policy.
+
 ## [5.15.1] - 2026-12-22
 
 ### Corregido — Claude
